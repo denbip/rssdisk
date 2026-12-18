@@ -1,7 +1,7 @@
 #ifndef RSSDISK_W_TYPE_HPP
 #define RSSDISK_W_TYPE_HPP
 
-#include "../../libs/basefunc_std.h"
+#include "../../libs/xxx.h"
 #include "../../libs/date_time.h"
 #include "../../libs/streamer.h"
 
@@ -179,7 +179,7 @@ namespace rssdisk
     static void fetch_content(const std::string& message_, rssdisk::read_info& ri, std::size_t start_from = 9)
     {
         std::int32_t file_type { 0 };
-        basefunc_std::stoi(message_.substr(start_from, 2), file_type);
+        xxx::stoi(message_.substr(start_from, 2), file_type);
         start_from += 2;
         ri.file_type = static_cast<w_type>(file_type);
 
@@ -227,7 +227,7 @@ namespace rssdisk
             else _ttl += message_[i];
         }
 
-        basefunc_std::stoi(_ttl, ri.ttl_days);
+        xxx::stoi(_ttl, ri.ttl_days);
 
         if (message_.size() > start_from)
         {

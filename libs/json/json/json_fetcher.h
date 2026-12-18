@@ -3,7 +3,7 @@
 
 #include "json.h"
 #include "../../date_time.h"
-#include "../../basefunc_std.h"
+#include "../../xxx.h"
 #include "../../small_string.h"
 
 namespace json
@@ -26,7 +26,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    basefunc_std::cout(ex.what(), "json::fetcher", basefunc_std::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
                     return false;
                 }
 
@@ -45,7 +45,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    basefunc_std::cout(ex.what(), "json::fetcher", basefunc_std::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
                     return false;
                 }
 
@@ -64,7 +64,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    basefunc_std::cout(ex.what(), "json::fetcher", basefunc_std::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
                     return false;
                 }
 
@@ -83,7 +83,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    basefunc_std::cout(ex.what(), "json::fetcher", basefunc_std::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
                     return false;
                 }
 
@@ -104,7 +104,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    basefunc_std::cout(ex.what(), "json::fetcher", basefunc_std::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
                     return false;
                 }
 
@@ -133,7 +133,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    basefunc_std::cout(ex.what(), "json::fetcher", basefunc_std::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
                     return false;
                 }
 
@@ -152,7 +152,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    basefunc_std::cout(ex.what(), "json::fetcher", basefunc_std::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
                     return false;
                 }
 
@@ -171,7 +171,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    basefunc_std::cout(ex.what(), "json::fetcher", basefunc_std::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
                     return false;
                 }
 
@@ -237,7 +237,7 @@ namespace json
                 }
                 else if (v->isString())
                 {
-                    if (basefunc_std::stoi(v->asString(), val))
+                    if (xxx::stoi(v->asString(), val))
                     {
                         return true;
                     }
@@ -257,7 +257,7 @@ namespace json
                 }
                 else if (v->isString())
                 {
-                    if (basefunc_std::stoi(v->asString(), val))
+                    if (xxx::stoi(v->asString(), val))
                     {
                         return true;
                     }
@@ -282,7 +282,7 @@ namespace json
                 }
                 else if (v->isString())
                 {
-                    if (basefunc_std::stoi(v->asString(), val))
+                    if (xxx::stoi(v->asString(), val))
                     {
                         return true;
                     }
@@ -386,7 +386,7 @@ namespace json
                 }
                 else if (v->isString())
                 {
-                    if (basefunc_std::stod(v->asString(), val))
+                    if (xxx::stod(v->asString(), val))
                     {
                         return true;
                     }
@@ -416,7 +416,7 @@ namespace json
                 }
                 else if (v->isString())
                 {
-                    if (basefunc_std::stof(v->asString(), val))
+                    if (xxx::stof(v->asString(), val))
                     {
                         return true;
                     }
@@ -431,7 +431,7 @@ namespace json
             {
                 if (v->isString())
                 {
-                    basefunc_std::get_set_from_string(v->asString(), val);
+                    xxx::get_set_from_string(v->asString(), val);
                     return true;
                 }
                 else if (v->isInt())
@@ -449,7 +449,7 @@ namespace json
             {
                 if (v->isString())
                 {
-                    basefunc_std::get_set_from_string(v->asString(), val);
+                    xxx::get_set_from_string(v->asString(), val);
                     return true;
                 }
                 else if (v->isInt64())

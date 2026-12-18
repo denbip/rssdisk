@@ -72,7 +72,7 @@ EDatabaseManager::EventResult EDatabaseManager::retrieve(const std::string& k) c
     auto fr = k.find("|");
     if (fr != std::string::npos)
     {
-        basefunc_std::stoi(k.substr(0, fr), r.eventType);
+        xxx::stoi(k.substr(0, fr), r.eventType);
         kk = k.substr(fr + 1);
     }
 
@@ -95,7 +95,7 @@ std::vector<EDatabaseManager::EventResult> EDatabaseManager::fetchEvents(const s
     std::vector<EDatabaseManager::EventResult> ret;
 #ifndef SIMPLE_BUILD
     std::vector<std::int32_t> v;
-    basefunc_std::get_vector_from_string(k, v);
+    xxx::get_vector_from_string(k, v);
     std::unordered_set<std::int32_t> s;
     for (auto i = 1; i < v.size(); ++i)
     {

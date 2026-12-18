@@ -79,7 +79,7 @@ bool client::init_settings(const std::string& config_file, std::vector<std::int3
     }
     catch(std::exception& ex)
     {
-        basefunc_std::cout(std::string("cant_load_settings ") + std::string(ex.what()), "rssdisk::pool", basefunc_std::COLOR::RED_COL);
+        xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "rssdisk::pool", xxx::COLOR::RED_COL);
         NotificationHandler::notify(std::string("cant_load_settings ") + std::string(ex.what()), "pool", "rssdisk", 1);
         return false;
     }
@@ -154,10 +154,10 @@ void client::wait_for_init_connections(const std::set<std::int32_t>& wait_networ
                 std::string ips_str;
                 {
                     std::lock_guard<std::mutex> _{ lock_ip };
-                    ips_str = basefunc_std::get_string_from_set(ips);
+                    ips_str = xxx::get_string_from_set(ips);
                 }
 
-                basefunc_std::cout(std::to_string(counts) + " (" + ips_str + ") were not connected at init", "rssdisk::pool::init", basefunc_std::COLOR::RED_COL);
+                xxx::cout(std::to_string(counts) + " (" + ips_str + ") were not connected at init", "rssdisk::pool::init", xxx::COLOR::RED_COL);
                 NotificationHandler::notify(std::to_string(counts) + " (" + ips_str + ") were not connected at init", "rssdisk::pool::init", "rssdisk", 1);
             }
         }
@@ -201,13 +201,13 @@ void client::fetch_edb_content(const std::string& data, std::size_t start_positi
             }
             else
             {
-                basefunc_std::cout("Error data_size: " + std::to_string(data_size) + " while data.size = " + std::to_string(data.size()) + " " + data, "fetch_edb_content", basefunc_std::COLOR::RED_COL);
+                xxx::cout("Error data_size: " + std::to_string(data_size) + " while data.size = " + std::to_string(data.size()) + " " + data, "fetch_edb_content", xxx::COLOR::RED_COL);
                 break;
             }
         }
         else
         {
-            basefunc_std::cout("Error data_size: " + std::to_string(data_size) + " while data.size = " + std::to_string(data.size()) + " " + data, "fetch_edb_content", basefunc_std::COLOR::RED_COL);
+            xxx::cout("Error data_size: " + std::to_string(data_size) + " while data.size = " + std::to_string(data.size()) + " " + data, "fetch_edb_content", xxx::COLOR::RED_COL);
             break;
         }
     }
@@ -372,7 +372,7 @@ client::write_info client::write_file(w_type write_type, const std::string& file
                                 else
                                 {
                                     std::shared_ptr<tcp_client> c = clients[ind];
-                                    basefunc_std::log(c->get_ip() + " " + filename + " " + message_, "rssdisk_pool/write_error", true, basefunc_std::COLOR::RED_COL);
+                                    xxx::log(c->get_ip() + " " + filename + " " + message_, "rssdisk_pool/write_error", true, xxx::COLOR::RED_COL);
                                 }
 
                                 --count_awainting_responses;
@@ -381,7 +381,7 @@ client::write_info client::write_file(w_type write_type, const std::string& file
                         }
                         else
                         {
-                            basefunc_std::log(message_, "rssdisk_pool/write_error_size", true, basefunc_std::COLOR::RED_COL);
+                            xxx::log(message_, "rssdisk_pool/write_error_size", true, xxx::COLOR::RED_COL);
                         }
                     });
 
@@ -640,7 +640,7 @@ std::vector<client::read_responce> client::get_servers_statuses(std::int32_t tim
         {
             setted_resp.emplace(ip_s);
 
-            client::read_responce rp { r, network_std::inet_aton(ip_s) };
+            client::read_responce rp { r, xcore::net::inet_aton(ip_s) };
             rp.data = std::move(data);
             rp.group = clients[i]->get_network_group();
 
@@ -761,7 +761,7 @@ std::vector<client::read_responce> client::get_servers_ping(std::int32_t timeout
         {
             setted_resp.emplace(ip_s);
 
-            client::read_responce rp { r, network_std::inet_aton(ip_s) };
+            client::read_responce rp { r, xcore::net::inet_aton(ip_s) };
             if (r == read_res::ok) rp.data = std::to_string(tm.elapsed_mili());
             rp.group = clients[i]->get_network_group();
 
@@ -959,7 +959,7 @@ std::int32_t client::pop_index_rand(std::map<std::int32_t, std::vector<std::int3
         std::vector<std::int32_t>& s_vec = f_pref->second;
         std::int32_t sz = s_vec.size();
         if (sz == 0) return -1;
-        std::int32_t index_to_pop = basefunc_std::rand(0, sz - 1);
+        std::int32_t index_to_pop = xxx::rand(0, sz - 1);
         std::int32_t ret = s_vec[index_to_pop];
         s_vec.erase(s_vec.begin() + index_to_pop);
         if (s_vec.empty()) servers.erase(preffered_network);
@@ -981,14 +981,14 @@ std::int32_t client::pop_index_rand(std::map<std::int32_t, std::vector<std::int3
             }
         }
 
-        std::int32_t index_to_select = basefunc_std::rand(0, existing_network_groups.size() - 1);
+        std::int32_t index_to_select = xxx::rand(0, existing_network_groups.size() - 1);
         std::int32_t select_netw = existing_network_groups[index_to_select];
         used_groups.emplace(select_netw);
 
         std::vector<std::int32_t>& s_vec = servers[select_netw];
         std::int32_t sz = s_vec.size();
         if (sz == 0) return -1;
-        std::int32_t index_to_pop = basefunc_std::rand(0, sz - 1);
+        std::int32_t index_to_pop = xxx::rand(0, sz - 1);
         std::int32_t ret = s_vec[index_to_pop];
         s_vec.erase(s_vec.begin() + index_to_pop);
         if (s_vec.empty()) servers.erase(select_netw);
@@ -1053,7 +1053,7 @@ void client::listen_events(const std::unordered_set<std::int32_t>& types, read_c
         std::shared_ptr<tcp_client> c = clients[i];
         c->listen_events(types, read_past_data_sec);
 
-        std::uint32_t ip_c = network_std::inet_aton(c->get_ip());
+        std::uint32_t ip_c = xcore::net::inet_aton(c->get_ip());
 
         c->set_read_callback([this, ip_c, c_, c](const std::string& str)
         {
@@ -1068,10 +1068,10 @@ void client::listen_events(const std::unordered_set<std::int32_t>& types, read_c
                 f2 = str.find("|", f + 1);
                 if (f2 != std::string::npos)
                 {
-                    basefunc_std::stoi(str.substr(0, f), type);
+                    xxx::stoi(str.substr(0, f), type);
                     if (type == 12)
                     {
-                        basefunc_std::stoi(str.substr(f + 1, f2 - f), ev_type);
+                        xxx::stoi(str.substr(f + 1, f2 - f), ev_type);
                     }
                 }
             }
@@ -1086,13 +1086,13 @@ void client::listen_events(const std::unordered_set<std::int32_t>& types, read_c
                     {
                         if (str[2] == '|' && str[3] == '-')
                         {
-                            exp = basefunc_std::split(str, '|');
+                            exp = xxx::split(str, '|');
                             if (exp.size() == 3)
                             {
-                                basefunc_std::stoi(exp[1], is_zero);
+                                xxx::stoi(exp[1], is_zero);
                                 if (is_zero == -1)
                                 {
-                                    basefunc_std::cout(std::to_string(str.size()) + " " + std::to_string(std::string(exp[2]).size()), "is_zero");
+                                    xxx::cout(std::to_string(str.size()) + " " + std::to_string(std::string(exp[2]).size()), "is_zero");
                                 }
                             }
                         }
@@ -1129,7 +1129,7 @@ client::read_responce client::get_all_files(std::uint32_t ip, std::string& conte
         std::shared_ptr<tcp_client> c = clients[i];
         if (c->get_socket_state() == tcp_client::socket_status::connected)
         {
-            std::uint32_t ipi = network_std::inet_aton(c->get_ip());
+            std::uint32_t ipi = xcore::net::inet_aton(c->get_ip());
             if (ipi == ip)
             {
                 index_client = i;
@@ -1208,7 +1208,7 @@ client::read_responce client::get_all_files(std::uint32_t ip, std::string& conte
     if (ok_t)
     {
         if (!content.empty()) content = commpression_zlib::decompress_string(content);
-        return { read_res::ok, network_std::inet_aton(clients[index_client]->get_ip()) };
+        return { read_res::ok, xcore::net::inet_aton(clients[index_client]->get_ip()) };
     }
     else
     {
@@ -1226,7 +1226,7 @@ client::read_responce client::read_file(const std::string& filename, std::string
             std::shared_ptr<tcp_client> c = clients[i];
             if (c->get_socket_state() == tcp_client::socket_status::connected && !c->timeout.is_timeout_detected())
             {
-                std::uint32_t ipi = network_std::inet_aton(c->get_ip());
+                std::uint32_t ipi = xcore::net::inet_aton(c->get_ip());
                 if (only_ips.count(ipi) != 0)
                 {
                     read_info ri;
@@ -1270,7 +1270,7 @@ client::read_responce client::read_file(const std::string& filename, std::string
         std::condition_variable cond;
 
         ri.index = cl_index;
-        ri.ip = network_std::inet_aton(c->get_ip());
+        ri.ip = xcore::net::inet_aton(c->get_ip());
 
         std::uint64_t callback_id = c->set_read_callback([this, identy, &count_awainting_responses, &cond, &is_ok, &content, &ri, read_many](const std::string& message_)
         {
@@ -1295,7 +1295,7 @@ client::read_responce client::read_file(const std::string& filename, std::string
                             }
 
                             /*std::int32_t file_type { 0 };
-                            basefunc_std::stoi(message_.substr(9, 2), file_type);
+                            xxx::stoi(message_.substr(9, 2), file_type);
                             ri.file_type = static_cast<w_type>(file_type);
 
                             std::int32_t l { 30 };
@@ -1321,7 +1321,7 @@ client::read_responce client::read_file(const std::string& filename, std::string
                                 else _ttl += message_[i];
                             }
 
-                            basefunc_std::stoi(_ttl, ri.ttl_days);
+                            xxx::stoi(_ttl, ri.ttl_days);
 
                             if (message_.size() > l)
                             {
@@ -1348,8 +1348,8 @@ client::read_responce client::read_file(const std::string& filename, std::string
             else if (message_.size() >= 4)
             {
                 int sts { 0 };
-                basefunc_std::stoi(message_.substr(2, 2), sts);
-                basefunc_std::log("Status " + rssdisk::server_response::get(sts) + " ip " + network_std::inet_ntoa(ri.ip), "rssdisk_pool_client_read_file", true, basefunc_std::COLOR::RED_COL);
+                xxx::stoi(message_.substr(2, 2), sts);
+                xxx::log("Status " + rssdisk::server_response::get(sts) + " ip " + xcore::net::inet_ntoa(ri.ip), "rssdisk_pool_client_read_file", true, xxx::COLOR::RED_COL);
             }
 
             --count_awainting_responses;
@@ -1363,7 +1363,7 @@ client::read_responce client::read_file(const std::string& filename, std::string
             {
                 if (sts == tcp_client::status::waiting_for_previous_responce)
                 {
-                    basefunc_std::cout("Waiting for previous answer", "rssdisk_pool_client_read_file", basefunc_std::COLOR::RED_COL);
+                    xxx::cout("Waiting for previous answer", "rssdisk_pool_client_read_file", xxx::COLOR::RED_COL);
                     std::shared_ptr<tcp_client> c = clients[cl_index];
                     NotificationHandler::notify("rssdisk_pool_client_read_file " + c->get_ip(), "rssdisk", "rssdisk", 1);
                 }
@@ -1413,13 +1413,13 @@ client::read_responce client::read_file(const std::string& filename, std::string
 
     if (content.empty())
     {
-        basefunc_std::log("Empty content returned " + filename, "rssdisk_pool_client_read_file", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Empty content returned " + filename, "rssdisk_pool_client_read_file", true, xxx::COLOR::RED_COL);
         ok_t_index = -1;
     }
 
     if (ok_t_index != -1)
     {
-        return { read_res::ok, network_std::inet_aton(clients[ok_t_index]->get_ip()), ri };
+        return { read_res::ok, xcore::net::inet_aton(clients[ok_t_index]->get_ip()), ri };
     }
     else
     {
@@ -1571,7 +1571,7 @@ client::read_res client::command_seq(read_info_type r_type, std::vector<read_inf
         tcp_client::socket_status state = c->get_socket_state();
         if (state == tcp_client::socket_status::connected)
         {
-            command(r_type, indexex, filename, 1, timeout_one_server, preffered_netwok_groups, rw_pref, { network_std::inet_aton(c->get_ip()) });
+            command(r_type, indexex, filename, 1, timeout_one_server, preffered_netwok_groups, rw_pref, { xcore::net::inet_aton(c->get_ip()) });
             if (!to_all && !indexex.empty()) return client::read_res::ok;
         }
     }
@@ -1609,7 +1609,7 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
             bool need_send { false };
             if (!only_ips.empty())
             {
-                if (only_ips.count(network_std::inet_aton(c->get_ip())) != 0)
+                if (only_ips.count(xcore::net::inet_aton(c->get_ip())) != 0)
                 {
                     need_send = true;
                 }
@@ -1652,7 +1652,7 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
 
                     /*if (debug)
                     {
-                        basefunc_std::log(filename + " recieved " + c->get_ip(), "debug_count_awainting_responses_4", false);
+                        xxx::log(filename + " recieved " + c->get_ip(), "debug_count_awainting_responses_4", false);
                     }*/
 
                     if (message_.size() >= 9)
@@ -1670,12 +1670,12 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
 
                                     read_info ri;
                                     ri.index = i;
-                                    ri.ip = network_std::inet_aton(c->get_ip());
+                                    ri.ip = xcore::net::inet_aton(c->get_ip());
 
                                     if (f_info_string.size() >= 2)
                                     {
                                         std::int32_t file_type { 0 };
-                                        basefunc_std::stoi(f_info_string.substr(0, 2), file_type);
+                                        xxx::stoi(f_info_string.substr(0, 2), file_type);
                                         ri.file_type = static_cast<w_type>(file_type);
                                     }
 
@@ -1702,13 +1702,13 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
                                                 if (f_info_string.size() >= 38)
                                                 {
                                                     ri.file_created.parse_date_time(f_info_string.substr(18, 19));
-                                                    basefunc_std::stoi(f_info_string.substr(37), ri.ttl_days);
+                                                    xxx::stoi(f_info_string.substr(37), ri.ttl_days);
                                                 }
                                             }
                                             else if (f_info_string.size() >= 22)
                                             {
                                                 ri.file_created.parse_date_time(f_info_string.substr(2, 19));
-                                                basefunc_std::stoi(f_info_string.substr(21), ri.ttl_days);
+                                                xxx::stoi(f_info_string.substr(21), ri.ttl_days);
                                             }
                                         }
                                     }
@@ -1723,7 +1723,7 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
                                 {
                                     read_info ri;
                                     ri.index = i;
-                                    ri.ip = network_std::inet_aton(c->get_ip());
+                                    ri.ip = xcore::net::inet_aton(c->get_ip());
                                     ri.content = message_.substr(9);
                                     if (message_.size() > 9 && r_type == read_info_type::get_files) ri.content = commpression_zlib::decompress_string(message_.substr(9));
 
@@ -1737,7 +1737,7 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
                                 {
                                     read_info ri;
                                     ri.index = i;
-                                    ri.ip = network_std::inet_aton(c->get_ip());
+                                    ri.ip = xcore::net::inet_aton(c->get_ip());
 
                                     rssdisk::fetch_content(message_, ri);
 
@@ -1760,7 +1760,7 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
                                 {
                                     read_info ri;
                                     ri.index = i;
-                                    ri.ip = network_std::inet_aton(c->get_ip());
+                                    ri.ip = xcore::net::inet_aton(c->get_ip());
                                     ri.content = message_.substr(9);
 
                                     std::lock_guard<std::mutex> _{ lock_indexex };
@@ -1773,7 +1773,7 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
                                 {
                                     read_info ri;
                                     ri.index = i;
-                                    ri.ip = network_std::inet_aton(c->get_ip());
+                                    ri.ip = xcore::net::inet_aton(c->get_ip());
 
                                     std::lock_guard<std::mutex> _{ lock_indexex };
                                     indexex.push_back(ri);
@@ -1802,7 +1802,7 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
                     {
                         if (sts == tcp_client::status::waiting_for_previous_responce)
                         {
-                            basefunc_std::cout("Waiting for previous answer", "rssdisk_pool_client_command", basefunc_std::COLOR::RED_COL);
+                            xxx::cout("Waiting for previous answer", "rssdisk_pool_client_command", xxx::COLOR::RED_COL);
                             std::shared_ptr<tcp_client> c = clients[i];
                             NotificationHandler::notify("rssdisk_pool_client_command " + c->get_ip(), "rssdisk", "rssdisk", 1);
                         }
@@ -1833,7 +1833,7 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
 
     /*if (debug)
     {
-        basefunc_std::log(filename + " wait " + std::to_string(count_awainting_responses), "debug_count_awainting_responses_4", false);
+        xxx::log(filename + " wait " + std::to_string(count_awainting_responses), "debug_count_awainting_responses_4", false);
     }*/
 
     //wait
@@ -1861,8 +1861,8 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
 
     if (is_cond)
     {
-        if (count_awainting_responses < 0) basefunc_std::log(filename + " " + std::to_string(count_awainting_responses), "debug_count_awainting_responses_m");
-        //if (debug) basefunc_std::log(filename + " " + std::to_string(count_awainting_responses), "debug_count_awainting_responses_4", false);
+        if (count_awainting_responses < 0) xxx::log(filename + " " + std::to_string(count_awainting_responses), "debug_count_awainting_responses_m");
+        //if (debug) xxx::log(filename + " " + std::to_string(count_awainting_responses), "debug_count_awainting_responses_4", false);
 
         //std::cout << "ok " << count_awainting_responses << std::endl;
         {
@@ -1872,8 +1872,8 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
     }
     else
     {
-        if (count_awainting_responses < 0) basefunc_std::log(filename + " " + std::to_string(count_awainting_responses), "debug_count_awainting_responses_m");
-        //if (debug) basefunc_std::log(filename + " " + std::to_string(count_awainting_responses), "debug_count_awainting_responses_4", false);
+        if (count_awainting_responses < 0) xxx::log(filename + " " + std::to_string(count_awainting_responses), "debug_count_awainting_responses_m");
+        //if (debug) xxx::log(filename + " " + std::to_string(count_awainting_responses), "debug_count_awainting_responses_4", false);
 
         //std::cout << "timeout " << count_awainting_responses << std::endl;
         {
@@ -1887,7 +1887,7 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
             c->timeout.timeout_detected();
             std::cout << "timeout_detected " << c->get_ip() << std::endl;
 
-            basefunc_std::log(filename + " " + c->get_ip(), "debug_timeout_rssdisk_command");
+            xxx::log(filename + " " + c->get_ip(), "debug_timeout_rssdisk_command");
         }
     }
 
@@ -1959,7 +1959,7 @@ std::vector<client::read_responce_tcp> client::get_tcp_statuses()
         std::shared_ptr<tcp_client> c = clients[i];
         client::read_responce_tcp item;
         item.status = c->get_socket_state();
-        item.ip_address_readed = network_std::inet_aton(c->get_ip());
+        item.ip_address_readed = xcore::net::inet_aton(c->get_ip());
         ret.push_back(item);
     }
 

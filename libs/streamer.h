@@ -99,7 +99,7 @@ public:
     {
         std::size_t _read_pos { read_pos };
 
-        auto exp = basefunc_std::split(p, ',');
+        auto exp = xxx::split(p, ',');
         std::int32_t sz { exp.size() };
         sz -= 1;
         for (auto i = 0; i < sz; ++i)

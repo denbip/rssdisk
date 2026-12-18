@@ -54,10 +54,10 @@
 #include <type_traits>
 #include <set>
 
-class basefunc_std
+class xxx
 {
 public:
-    basefunc_std();
+    xxx();
 
     /**
      * COUT
@@ -348,9 +348,9 @@ public:
             if (exp2.size() >= 2)
             {
                 T key;
-                basefunc_std::stoi(exp2[0], key);
+                xxx::stoi(exp2[0], key);
                 T_val val;
-                basefunc_std::stoi(exp2[1], val);
+                xxx::stoi(exp2[1], val);
 
                 s.insert( { key, val } );
             }
@@ -366,7 +366,7 @@ public:
         for (const auto& it : exp)
         {
             std::int32_t _t { 0 };
-            if (basefunc_std::stoi(it, _t))
+            if (xxx::stoi(it, _t))
             {
                 T _tt = static_cast<T>(_t);
 
@@ -384,7 +384,7 @@ public:
         for (const auto& it : exp)
         {
             T _t { 0 };
-            if (basefunc_std::stoi(it, _t))
+            if (xxx::stoi(it, _t))
             {
                 s.emplace(_t);
             }
@@ -412,7 +412,7 @@ public:
         for (const auto& it : exp)
         {
             T _t { 0 };
-            if (basefunc_std::stoi(it, _t))
+            if (xxx::stoi(it, _t))
             {
                 s.push_back(_t);
             }
@@ -779,11 +779,11 @@ private:
         return elems;
     }
 
-    inline static bool split_n_p(const std::string& s, std::int16_t& i) { return basefunc_std::stoi(s, i); }
+    inline static bool split_n_p(const std::string& s, std::int16_t& i) { return xxx::stoi(s, i); }
 
-    inline static bool split_n_p(const std::string& s, std::int32_t& i) { return basefunc_std::stoi(s, i); }
+    inline static bool split_n_p(const std::string& s, std::int32_t& i) { return xxx::stoi(s, i); }
 
-    inline static bool split_n_p(const std::string& s, std::int64_t& i) { return basefunc_std::stoi(s, i); }
+    inline static bool split_n_p(const std::string& s, std::int64_t& i) { return xxx::stoi(s, i); }
 
     template < typename C, C beginVal, C endVal>
     class enum_iterator {

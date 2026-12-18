@@ -9,11 +9,11 @@ JDatabaseManager::Metadata JDatabaseManager::retrieveCompressedData(const std::s
     JDatabaseManager::Metadata ret;
 #ifndef SIMPLE_BUILD
     MemoryMappedItem m;
-    if (basefunc_std::fileExists(file) && m.read(file))
+    if (xxx::fileExists(file) && m.read(file))
     {
         std::string tmp = m.retrieve(0, 2);
         std::int32_t version_int { 0 };
-        basefunc_std::stoi(tmp, version_int);
+        xxx::stoi(tmp, version_int);
 
         std::size_t l { 37 };
 
@@ -30,8 +30,8 @@ JDatabaseManager::Metadata JDatabaseManager::retrieveCompressedData(const std::s
             if (tmp.compare("jdb") == 0)
             {
                 std::uint32_t v_jdb = m.retrieve_uint32_t_c(l, 4, tmp);
-                bool compressed_particularly_data { basefunc_std::isBitSetted(v_jdb, 9) };
-                bool compress_index { basefunc_std::isBitSetted(v_jdb, 10) };
+                bool compressed_particularly_data { xxx::isBitSetted(v_jdb, 9) };
+                bool compress_index { xxx::isBitSetted(v_jdb, 10) };
 
                 if ((v_jdb & 0xFF) == 2 && compressed_particularly_data)
                 {
@@ -96,7 +96,7 @@ std::string JDatabaseManager::fetch(const std::string& file, const std::string& 
 
     Json::Value json_search;
     MemoryMappedItem m;
-    if (!basefunc_std::fileExists(file) || !parseJsonData(_json_search, json_search) || !m.read(file)) return "";
+    if (!xxx::fileExists(file) || !parseJsonData(_json_search, json_search) || !m.read(file)) return "";
 
 
     std::unordered_map<std::string, common::b_tree::search> searches;
@@ -133,7 +133,7 @@ std::string JDatabaseManager::fetch(const std::string& file, const std::string& 
 
     std::string tmp = m.retrieve(0, 2);
     std::int32_t version_int { 0 };
-    basefunc_std::stoi(tmp, version_int);
+    xxx::stoi(tmp, version_int);
 
     std::size_t l { 37 };
 
@@ -145,7 +145,7 @@ std::string JDatabaseManager::fetch(const std::string& file, const std::string& 
 
     if (m.getCurrentFileSize() > l)
     {
-        if (!basefunc_std::isBitSettedByNumber(read_opt, (int)rssdisk::read_options::no_header))
+        if (!xxx::isBitSettedByNumber(read_opt, (int)rssdisk::read_options::no_header))
         {
             m.retrieve(0, l, ret); //set standart rssdisk header
         }
@@ -155,9 +155,9 @@ std::string JDatabaseManager::fetch(const std::string& file, const std::string& 
         if (tmp.compare("jdb") == 0)
         {
             std::uint32_t v_jdb = m.retrieve_uint32_t_c(l, 4, tmp);
-            bool compressed_data { basefunc_std::isBitSetted(v_jdb, 8) };
-            bool compressed_particularly_data { basefunc_std::isBitSetted(v_jdb, 9) };
-            bool compress_index { basefunc_std::isBitSetted(v_jdb, 10) };
+            bool compressed_data { xxx::isBitSetted(v_jdb, 8) };
+            bool compressed_particularly_data { xxx::isBitSetted(v_jdb, 9) };
+            bool compress_index { xxx::isBitSetted(v_jdb, 10) };
 
             if ((v_jdb & 0xFF) == 1 || (v_jdb & 0xFF) == 2)
             {
@@ -167,7 +167,7 @@ std::string JDatabaseManager::fetch(const std::string& file, const std::string& 
                 if ((v_jdb & 0xFF) == 2)
                 {
                     const std::string file_data { file + get_j_extension_name() };
-                    if (!basefunc_std::fileExists(file_data) || !m_data.read(file_data)) return "";
+                    if (!xxx::fileExists(file_data) || !m_data.read(file_data)) return "";
 
                     data_ptr = &m_data;
                 }
@@ -451,7 +451,7 @@ std::string JDatabaseManager::fetch(const std::string& file, const std::string& 
 
         if (!content.empty())
         {
-            if (basefunc_std::isBitSettedByNumber(read_opt, (int)rssdisk::read_options::no_compress))
+            if (xxx::isBitSettedByNumber(read_opt, (int)rssdisk::read_options::no_compress))
             {
                 ret += content;
             }
@@ -582,9 +582,9 @@ JDatabaseManager::DatabaseContent JDatabaseManager::createDatabaseContent(const 
 
     std::uint32_t version { data.version }; //used 8 first bits
 
-    if (compress_data) basefunc_std::setBit(version, 8);
-    if (compress_particularly_data != 0) basefunc_std::setBit(version, 9);
-    if (compress_index) basefunc_std::setBit(version, 10);
+    if (compress_data) xxx::setBit(version, 8);
+    if (compress_particularly_data != 0) xxx::setBit(version, 9);
+    if (compress_index) xxx::setBit(version, 10);
 
     data.title += bitbase::numeric_to_chars(version);
 
@@ -747,7 +747,7 @@ JDatabaseManager::DatabaseContent JDatabaseManager::createDatabaseContent(const 
         tm.cout_mili("Index prepared", true);
         for (const auto& it : indexex_struct)
         {
-            basefunc_std::cout(it.first, "index_readed");
+            xxx::cout(it.first, "index_readed");
         }
 #endif
 
@@ -887,7 +887,7 @@ JDatabaseManager::DatabaseContent JDatabaseManager::createDatabaseContent(const 
     else
     {
 #ifdef jdb_cout
-        basefunc_std::cout(json_data.toString(), "is_not_array", basefunc_std::COLOR::RED_COL);
+        xxx::cout(json_data.toString(), "is_not_array", xxx::COLOR::RED_COL);
 #endif
         data.errorOccurred = true;
     }
@@ -961,7 +961,7 @@ std::unordered_map<std::uint32_t, std::uint32_t> JDatabaseManager::IndexUtility:
         for (const auto& it : srch->i)
         {
             std::int64_t s { 0 };
-            basefunc_std::stoi(it.indexed, s);
+            xxx::stoi(it.indexed, s);
 
             common::b_tree::search::index f = retrieveCursor(index, s, op);
 
@@ -1348,7 +1348,7 @@ void JDatabaseManager::test() const
     //std::cout << get(filename, "{\"driver\":0}", rssdisk::read_options::no_compress | rssdisk::read_options::no_header).size() << std::endl;
     //return;
 
-    std::string json = basefunc_std::read_file("/var/test.json");
+    std::string json = xxx::read_file("/var/test.json");
 
     timer tm;
 
@@ -1369,7 +1369,7 @@ void JDatabaseManager::test() const
         to_disk += s.title;
         if (s.version == 1) to_disk += s.body;
 
-        basefunc_std::write_file_to_disk(filename, to_disk);
+        xxx::write_file_to_disk(filename, to_disk);
         if (s.version == 2)
         {
             //std::cout << "is_append " << s.is_append << std::endl;
@@ -1380,7 +1380,7 @@ void JDatabaseManager::test() const
             }
             else
             {
-                basefunc_std::write_file_to_disk(filename + storage::JDatabaseManager::get_j_extension_name(), s.body);
+                xxx::write_file_to_disk(filename + storage::JDatabaseManager::get_j_extension_name(), s.body);
             }
         }
 

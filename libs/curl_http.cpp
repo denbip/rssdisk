@@ -44,24 +44,24 @@ std::string curl_http::simpleGet_old(std::string url, int timeOut, int timeUotUS
     struct sockaddr_in client;
     int PORT = 80;
 
-    basefunc_std::replaceAll(url, "http://", "");
-    basefunc_std::replaceAll(url, "https://", "");
+    xxx::replaceAll(url, "http://", "");
+    xxx::replaceAll(url, "https://", "");
 
     std::string host_ = "";
     std::string url_ = url;
 
-    std::vector<std::string> urlExp = basefunc_std::split(url, '/');
+    std::vector<std::string> urlExp = xxx::split(url, '/');
     if (urlExp.size() < 2)
     {
-        basefunc_std::cout("Error url " + url, "curl_http::simpleGet", basefunc_std::COLOR::RED_COL);
-        basefunc_std::log("Error url " + url, "ERROR_URL");
+        xxx::cout("Error url " + url, "curl_http::simpleGet", xxx::COLOR::RED_COL);
+        xxx::log("Error url " + url, "ERROR_URL");
         return "";
     }
 
     host_ = urlExp[0];
-    basefunc_std::replaceAll(url_, host_, "");
+    xxx::replaceAll(url_, host_, "");
 
-    std::vector<std::string> hostExp = basefunc_std::split(host_, ':');
+    std::vector<std::string> hostExp = xxx::split(host_, ':');
     if (hostExp.size() == 2)
     {
         PORT = std::atoi(hostExp[1].c_str());
@@ -76,8 +76,8 @@ std::string curl_http::simpleGet_old(std::string url, int timeOut, int timeUotUS
         {
             if (n != 0)
             {
-                basefunc_std::cout("Error retrieving DNS information SMS ... try again ..." + host_, "curl_http::simpleGet", basefunc_std::COLOR::RED_COL);
-                basefunc_std::log("Error retrieving DNS information URL: " + url, "$date/ERR_DNS_RETRIEVING");
+                xxx::cout("Error retrieving DNS information SMS ... try again ..." + host_, "curl_http::simpleGet", xxx::COLOR::RED_COL);
+                xxx::log("Error retrieving DNS information URL: " + url, "$date/ERR_DNS_RETRIEVING");
                 std::this_thread::sleep_for(std::chrono::seconds(1));
             }
             host = gethostbyname(host_.c_str());
@@ -90,8 +90,8 @@ std::string curl_http::simpleGet_old(std::string url, int timeOut, int timeUotUS
 
     if ((host == NULL) || (host->h_addr == NULL))
     {
-        basefunc_std::cout("Error retrieving DNS information URL: " + url, "curl_http::simpleGet", basefunc_std::COLOR::RED_COL);
-        basefunc_std::log("Error retrieving DNS information URL: " + url, "ERROR_DNS_URL");
+        xxx::cout("Error retrieving DNS information URL: " + url, "curl_http::simpleGet", xxx::COLOR::RED_COL);
+        xxx::log("Error retrieving DNS information URL: " + url, "ERROR_DNS_URL");
         return "";
     }
 
@@ -104,8 +104,8 @@ std::string curl_http::simpleGet_old(std::string url, int timeOut, int timeUotUS
 
     if (sock < 0)
     {
-        basefunc_std::cout("Error creating socket: " + url, "curl_http::simpleGet", basefunc_std::COLOR::RED_COL);
-        basefunc_std::log("Error creating socket: " + url, "ERROR_SOCKET_URL");
+        xxx::cout("Error creating socket: " + url, "curl_http::simpleGet", xxx::COLOR::RED_COL);
+        xxx::log("Error creating socket: " + url, "ERROR_SOCKET_URL");
         return "";
     }
 
@@ -116,23 +116,23 @@ std::string curl_http::simpleGet_old(std::string url, int timeOut, int timeUotUS
     if (setsockopt(sock, SOL_SOCKET, SO_RCVTIMEO, (char *) &timeout, sizeof(timeout)) < 0)
     {
         close(sock);
-        basefunc_std::cout("Set Soct opt failed", "curl_http::simpleGet", basefunc_std::COLOR::RED_COL);
-        basefunc_std::log("Set Soct opt failed", "SETSOCK_OPT_FAILED");
+        xxx::cout("Set Soct opt failed", "curl_http::simpleGet", xxx::COLOR::RED_COL);
+        xxx::log("Set Soct opt failed", "SETSOCK_OPT_FAILED");
         return "";
     }
     if (setsockopt(sock, SOL_SOCKET, SO_SNDTIMEO, (char *) &timeout, sizeof(timeout)) < 0)
     {
         close(sock);
-        basefunc_std::cout("Set Soct opt failed", "curl_http::simpleGet", basefunc_std::COLOR::RED_COL);
-        basefunc_std::log("Set Soct opt failed", "SETSOCK_OPT_FAILED");
+        xxx::cout("Set Soct opt failed", "curl_http::simpleGet", xxx::COLOR::RED_COL);
+        xxx::log("Set Soct opt failed", "SETSOCK_OPT_FAILED");
         return "";
     }
 
     if ( connect(sock, (struct sockaddr *)&client, sizeof(client)) < 0 )
     {
         close(sock);
-        basefunc_std::cout("Could not connect to Server URL: " + url, "curl_http::simpleGet", basefunc_std::COLOR::RED_COL);
-        basefunc_std::log("Could not connect to Server URL: " + url, "CONNECT_ERROR_URL");
+        xxx::cout("Could not connect to Server URL: " + url, "curl_http::simpleGet", xxx::COLOR::RED_COL);
+        xxx::log("Could not connect to Server URL: " + url, "CONNECT_ERROR_URL");
         return "";
     }
 
@@ -143,13 +143,13 @@ std::string curl_http::simpleGet_old(std::string url, int timeOut, int timeUotUS
        << "\r\n\r\n";
     std::string request = ss.str();
 
-    basefunc_std::cout(url, "curl_http::simpleGet", basefunc_std::COLOR::GREEN_COL);
+    xxx::cout(url, "curl_http::simpleGet", xxx::COLOR::GREEN_COL);
 
     if (send(sock, request.c_str(), request.length(), 0) != (int)request.length())
     {
         close(sock);
-        basefunc_std::cout("Error sending request URL: " + url, "curl_http::simpleGet", basefunc_std::COLOR::RED_COL);
-        basefunc_std::log("Error sending request URL: " + url, "SEND_ERROR_URL");
+        xxx::cout("Error sending request URL: " + url, "curl_http::simpleGet", xxx::COLOR::RED_COL);
+        xxx::log("Error sending request URL: " + url, "SEND_ERROR_URL");
         return "";
     }
 
@@ -163,7 +163,7 @@ std::string curl_http::simpleGet_old(std::string url, int timeOut, int timeUotUS
     }
     close(sock);
 
-    basefunc_std::cout(resp);
+    xxx::cout(resp);
 
     int pos = resp.find("\r\n\r\n");
     if (resp.find("\r\n\r\n") != std::string::npos)
@@ -172,7 +172,7 @@ std::string curl_http::simpleGet_old(std::string url, int timeOut, int timeUotUS
     }
     else
     {
-        basefunc_std::cout("Header not found: " + url, "curl_http::simpleGet", basefunc_std::COLOR::YELLOW_COL);
+        xxx::cout("Header not found: " + url, "curl_http::simpleGet", xxx::COLOR::YELLOW_COL);
         return resp;
     }
 

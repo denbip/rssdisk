@@ -22,7 +22,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
 
     if (::listen(sock, SOMAXCONN) < 0)
     {
-        basefunc_std::log("Cant listen, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Cant listen, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
         return false;
     }
 
@@ -30,7 +30,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
     int epoll_fd = epoll_create1(0);
     if (epoll_fd == -1)
     {
-        basefunc_std::log("Cant create epoll_fd, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Cant create epoll_fd, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
         return false;
     }
 
@@ -40,7 +40,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
     event.events = EPOLLIN | EPOLLET;
     if (epoll_ctl(epoll_fd, EPOLL_CTL_ADD, sock, &event) == -1)
     {
-        basefunc_std::log("Cant epoll_ctl server socket, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Cant epoll_ctl server socket, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
         return false;
     }
 
@@ -51,7 +51,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
     evnt.events = EPOLLIN | EPOLLET;
     if (epoll_ctl(epoll_fd, EPOLL_CTL_ADD, _eventfd, &evnt) == -1)
     {
-        basefunc_std::log("Cant epoll_ctl eventfd, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Cant epoll_ctl eventfd, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
         return false;
     }
 
@@ -62,7 +62,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
 
     struct epoll_event *events =(epoll_event*) calloc(MAX_EVENTS, sizeof(event));
 
-    basefunc_std::cout("Listening on port " + std::to_string(port), "epoll_v2");
+    xxx::cout("Listening on port " + std::to_string(port), "epoll_v2");
 
     while (is_running.load(std::memory_order_acquire))
     {
@@ -87,7 +87,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
 
         if (nevents == -1)
         {
-            basefunc_std::log("Error to epoll_wait, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+            xxx::log("Error to epoll_wait, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
             free(events);
             return false;
         }
@@ -124,7 +124,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
 
                     if (epoll_ctl(epoll_fd, EPOLL_CTL_ADD, fd_r, &event) == -1)
                     {
-                        basefunc_std::log("MT Error to epoll_ctl ADD for fd_client, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+                        xxx::log("MT Error to epoll_ctl ADD for fd_client, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
                         remove(epoll_fd, fd_r);
                     }
 
@@ -176,7 +176,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
                     event.events = EPOLLOUT | EPOLLET;
                     if (epoll_ctl(epoll_fd, EPOLL_CTL_ADD, fd_r, &event) == -1)
                     {
-                        basefunc_std::log("MT Error to epoll_ctl ADD with OUT for write, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+                        xxx::log("MT Error to epoll_ctl ADD with OUT for write, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
                         remove(epoll_fd, fd_r);
                     }
 
@@ -223,14 +223,14 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
                                 else
                                 {
                                     status = e_multithreaded::todo::remove;
-                                    basefunc_std::log("Error to read from client, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+                                    xxx::log("Error to read from client, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
                                 }
 
                                 break;
                             }
                             else if (nbytes == 0) //client exit
                             {
-                                basefunc_std::cout("0 bytes recieved", "epoll_v2", basefunc_std::COLOR::YELLOW_COL);
+                                xxx::cout("0 bytes recieved", "epoll_v2", xxx::COLOR::YELLOW_COL);
                                 status = e_multithreaded::todo::remove;
                                 break;
                             }
@@ -246,7 +246,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
             }
             else
             {
-                basefunc_std::cout("Read is_in_process", "multithreaded", basefunc_std::COLOR::YELLOW_COL);
+                xxx::cout("Read is_in_process", "multithreaded", xxx::COLOR::YELLOW_COL);
             }
         };
 
@@ -259,7 +259,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
             if (bt_available > 0) //data is available
             {
 #ifndef disable_cout_for_debug
-                basefunc_std::cout("Data is available for read", "multithreaded");
+                xxx::cout("Data is available for read", "multithreaded");
 #endif
 #ifdef debug_epoll_v2
                 if (debug_fd == fd) timer::print_current_time("read");
@@ -273,7 +273,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
         {
             if ((events[i].events & EPOLLERR) || (events[i].events & EPOLLHUP) || (!(events[i].events & EPOLLIN) && !(events[i].events & EPOLLOUT)))
             {
-                basefunc_std::cout("Error poll, closing the connection", "epoll_v2");
+                xxx::cout("Error poll, closing the connection", "epoll_v2");
                 remove(epoll_fd, events[i].data.fd);
                 continue;
             }
@@ -291,7 +291,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
                     if (use_accept4) fd_client = accept4(sock, &in_addr, &in_addr_len, SOCK_NONBLOCK | SOCK_CLOEXEC);
                     else fd_client = accept(sock, &in_addr, &in_addr_len);
 
-                    basefunc_std::cout(std::to_string(fd_client), "accept");
+                    xxx::cout(std::to_string(fd_client), "accept");
 
                     if (fd_client == -1)
                     {
@@ -301,7 +301,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
                         }
                         else
                         {
-                            basefunc_std::log("Error to accept, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+                            xxx::log("Error to accept, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
                             free(events);
                             return false;
                         }
@@ -311,7 +311,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
                         /*int nodelay =1;
                         if (setsockopt(fd_client, SOL_TCP, TCP_NODELAY, (void *)&nodelay, sizeof(nodelay)) < 0)
                         {
-                            basefunc_std::cout("Set Soct opt nodelay failed", "epoll_v2::connect");
+                            xxx::cout("Set Soct opt nodelay failed", "epoll_v2::connect");
                             break;
                         }*/
 
@@ -322,13 +322,13 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
                             ip = inet_ntoa(addr_in->sin_addr);
                         }
 
-                        basefunc_std::cout("Accepted the connection on fd " + std::to_string(fd_client) + " ip " +  ip, "epoll_v2");
+                        xxx::cout("Accepted the connection on fd " + std::to_string(fd_client) + " ip " +  ip, "epoll_v2");
                         if (!use_accept4) set_nonblocking(fd_client);
                         event.data.fd = fd_client;
                         event.events = EPOLLIN | EPOLLET;
                         if (epoll_ctl(epoll_fd, EPOLL_CTL_ADD, fd_client, &event) == -1)
                         {
-                            basefunc_std::log("Error to epoll_ctl for fd_client, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+                            xxx::log("Error to epoll_ctl for fd_client, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
                             free(events);
                             return false;
                         }
@@ -359,7 +359,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
             {
                 if ((events[i].events & EPOLLIN) && (events[i].events & EPOLLOUT))
                 {
-                    basefunc_std::cout("Two events type " + std::to_string(events[i].data.fd), "epoll_v2");
+                    xxx::cout("Two events type " + std::to_string(events[i].data.fd), "epoll_v2");
                 }
 
                 if (events[i].events & EPOLLIN)
@@ -371,7 +371,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
                     }
                     else if (!socket_check(events[i].data.fd))
                     {
-                        basefunc_std::log("Error to check socket for reading", "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+                        xxx::log("Error to check socket for reading", "epoll_v2", true, xxx::COLOR::RED_COL);
                         remove(epoll_fd, events[i].data.fd);
                     }
                     else //read to end
@@ -394,14 +394,14 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
                                 else
                                 {
                                     remove(epoll_fd, events[i].data.fd);
-                                    basefunc_std::log("Error to read from client, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+                                    xxx::log("Error to read from client, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
                                 }
 
                                 break;
                             }
                             else if (nbytes == 0) //client exit
                             {
-                                basefunc_std::cout("0 bytes recieved", "epoll_v2", basefunc_std::COLOR::YELLOW_COL);
+                                xxx::cout("0 bytes recieved", "epoll_v2", xxx::COLOR::YELLOW_COL);
                                 remove(epoll_fd, events[i].data.fd);
                                 break;
                             }
@@ -422,7 +422,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
                 {
                     if (!socket_check(events[i].data.fd))
                     {
-                        basefunc_std::log("Error to check socket for writing", "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+                        xxx::log("Error to check socket for writing", "epoll_v2", true, xxx::COLOR::RED_COL);
                         remove(epoll_fd, events[i].data.fd);
                     }
                     else //write to end and remove EPOLLOUT
@@ -436,7 +436,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
                             event.events = EPOLLIN | EPOLLET;
                             if (epoll_ctl(epoll_fd, EPOLL_CTL_MOD, events[i].data.fd, &event) == -1)
                             {
-                                basefunc_std::log("Error to epoll_ctl from write, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+                                xxx::log("Error to epoll_ctl from write, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
                             }
                         }
                     }
@@ -641,7 +641,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
                 if (t_now - it.second > last_activity.max_time_inactive)
                 {
                     to_remove.emplace(it.first);
-                    basefunc_std::log("Inactive connection. Remove fd " + std::to_string(it.first), "epoll_v2", true, basefunc_std::COLOR::MAGENTA_COL);
+                    xxx::log("Inactive connection. Remove fd " + std::to_string(it.first), "epoll_v2", true, xxx::COLOR::MAGENTA_COL);
                 }
             }
 
@@ -655,7 +655,7 @@ bool epoll_v2::listen(const std::string& ip, int port, std::atomic_bool& is_runn
 
     }
 
-    basefunc_std::log("exit", "epoll_v2", true);
+    xxx::log("exit", "epoll_v2", true);
 
     t_pool.wait();
     close(sock);
@@ -752,7 +752,7 @@ void epoll_v2::write_to_fd(int epoll_fd, int fd)
                             }
                             else //must never happen
                             {
-                                basefunc_std::cout("must never happen but it did " + std::to_string(__LINE__), "multithreaded", basefunc_std::COLOR::YELLOW_COL);
+                                xxx::cout("must never happen but it did " + std::to_string(__LINE__), "multithreaded", xxx::COLOR::YELLOW_COL);
                                 status = e_multithreaded::todo::remove;
                                 break;
                             }
@@ -769,7 +769,7 @@ void epoll_v2::write_to_fd(int epoll_fd, int fd)
         }
         else
         {
-            basefunc_std::cout("Write is_in_process", "multithreaded", basefunc_std::COLOR::YELLOW_COL);
+            xxx::cout("Write is_in_process", "multithreaded", xxx::COLOR::YELLOW_COL);
         }
     }
 
@@ -790,7 +790,7 @@ void epoll_v2::write_to_fd(int epoll_fd, int fd)
                     event.events = EPOLLOUT | EPOLLET;
                     if (epoll_ctl(epoll_fd, EPOLL_CTL_MOD, fd, &event) == -1)
                     {
-                        basefunc_std::log("Error to epoll_ctl for write, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+                        xxx::log("Error to epoll_ctl for write, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
                     }
 
                     w->is_on_waiting_epollout = true;
@@ -856,7 +856,7 @@ void epoll_v2::remove(int epoll_fd, int fd, bool need_del)
         f_w->second.clear();
     }
 
-    basefunc_std::log("Remove fd " + std::to_string(fd) + " with awaiting_for_write bytes " + std::to_string(bytes), "epoll_v2", true, basefunc_std::COLOR::MAGENTA_COL);
+    xxx::log("Remove fd " + std::to_string(fd) + " with awaiting_for_write bytes " + std::to_string(bytes), "epoll_v2", true, xxx::COLOR::MAGENTA_COL);
 
     awaiting_for_write.erase(fd);
     authorized_clients.erase(fd);
@@ -873,7 +873,7 @@ void epoll_v2::remove(int epoll_fd, int fd, bool need_del)
 
     if(need_del && epoll_ctl(epoll_fd, EPOLL_CTL_DEL, fd, NULL) < 0) //NULL requeries linux kernel 2.6.9 and above
     {
-        basefunc_std::log("Error to epoll_ctl EPOLL_CTL_DEL, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Error to epoll_ctl EPOLL_CTL_DEL, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
     }
 
     close(fd);
@@ -898,12 +898,12 @@ bool epoll_v2::set_nonblocking(int fd)
     int flags = fcntl(fd, F_GETFL, 0);
     if (flags == -1)
     {
-        basefunc_std::log("Cant get flags nonblocking, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Cant get flags nonblocking, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
         return false;
     }
     if (fcntl(fd, F_SETFL, flags | O_NONBLOCK) == -1)
     {
-        basefunc_std::log("Cant set flags nonblocking, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Cant set flags nonblocking, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
         return false;
     }
 
@@ -915,7 +915,7 @@ bool epoll_v2::bind(int sock, const std::string& ip, int port)
     struct sockaddr_in sa;
     if (!inet_aton(ip.c_str(), &sa.sin_addr))
     {
-        basefunc_std::log("Cant create sockaddr_in, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Cant create sockaddr_in, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
         return false;
     }
     sa.sin_port = htons(port);
@@ -923,7 +923,7 @@ bool epoll_v2::bind(int sock, const std::string& ip, int port)
 
     if (::bind(sock, (struct sockaddr *)&sa, sizeof(sa)) < 0)
     {
-        basefunc_std::log("Cant bind socket, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Cant bind socket, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
         return false;
     }
 
@@ -936,13 +936,13 @@ bool epoll_v2::create_socket(int& sock)
     sock = socket(AF_INET, SOCK_STREAM, 0);
     if (sock == -1)
     {
-        basefunc_std::log("Cant create socket, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Cant create socket, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
         return false;
     }
     int enable = 1;
     if (setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &enable, sizeof(enable)) == -1)
     {
-        basefunc_std::log("Cant setsockopt socket, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("Cant setsockopt socket, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
         return false;
     }
 
@@ -1187,7 +1187,7 @@ void epoll_v2::process_message(socket_client& c, std::string&& str)
                 {
                     try
                     {
-                        std::string keys = basefunc_std::uncompress_number(commpression_zlib::decompress_string(str));
+                        std::string keys = xxx::uncompress_number(commpression_zlib::decompress_string(str));
                         if (keys.size() > 4)
                         {
                             std::int32_t size_of_p;
@@ -1200,7 +1200,7 @@ void epoll_v2::process_message(socket_client& c, std::string&& str)
                                 std::string A_ = keys.substr(5 + size_of_p);
 
                                 std::string b_;
-                                for (int i = 0; i < 100; ++i) b_ += std::to_string(basefunc_std::rand(1000000000, std::numeric_limits<int>::max()));
+                                for (int i = 0; i < 100; ++i) b_ += std::to_string(xxx::rand(1000000000, std::numeric_limits<int>::max()));
 
                                 DH_BIG::DH g(g_.c_str(), 10);
                                 DH_BIG::DH p(p_.c_str(), 10);
@@ -1214,7 +1214,7 @@ void epoll_v2::process_message(socket_client& c, std::string&& str)
                                 s.is_key_generation = true;
                                 responser_.add(fd, count_accepted_on, std::move(s));
 
-                                responser::item::sub s2 { basefunc_std::compress_number(B.get_string()) };
+                                responser::item::sub s2 { xxx::compress_number(B.get_string()) };
                                 responser_.add(fd, count_accepted_on, std::move(s2));
                             }
                             else
@@ -1225,13 +1225,13 @@ void epoll_v2::process_message(socket_client& c, std::string&& str)
                     }
                     catch(std::exception& ex)
                     {
-                        basefunc_std::cout(ex.what(), "aes_error", basefunc_std::COLOR::RED_COL);
+                        xxx::cout(ex.what(), "aes_error", xxx::COLOR::RED_COL);
                     }
                 });
 
                 /*try
                 {
-                    std::string keys = basefunc_std::uncompress_number(commpression_zlib::decompress_string(str));
+                    std::string keys = xxx::uncompress_number(commpression_zlib::decompress_string(str));
                     if (keys.size() > 4)
                     {
                         std::int32_t size_of_p;
@@ -1244,7 +1244,7 @@ void epoll_v2::process_message(socket_client& c, std::string&& str)
                             std::string A_ = keys.substr(5 + size_of_p);
 
                             std::string b_;
-                            for (int i = 0; i < 100; ++i) b_ += std::to_string(basefunc_std::rand(1000000000, std::numeric_limits<int>::max()));
+                            for (int i = 0; i < 100; ++i) b_ += std::to_string(xxx::rand(1000000000, std::numeric_limits<int>::max()));
 
                             DH_BIG::DH g(g_.c_str(), 10);
                             DH_BIG::DH p(p_.c_str(), 10);
@@ -1257,7 +1257,7 @@ void epoll_v2::process_message(socket_client& c, std::string&& str)
                             c._s.aes_key = MD5(K.get_string()).hexdigest();
                             c._s.aes_iv = c._s.aes_key.substr(0, 16);
 
-                            responser::item::sub s { basefunc_std::compress_number(B.get_string()) };
+                            responser::item::sub s { xxx::compress_number(B.get_string()) };
                             push_message(c.fd, std::move(s));
                         }
                         else
@@ -1268,7 +1268,7 @@ void epoll_v2::process_message(socket_client& c, std::string&& str)
                 }
                 catch(std::exception& ex)
                 {
-                    basefunc_std::cout(ex.what(), "aes_error", basefunc_std::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "aes_error", xxx::COLOR::RED_COL);
                 }*/
             }
             else //check test message over aes

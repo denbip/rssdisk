@@ -6,7 +6,7 @@
 #include <unordered_set>
 #include <unordered_map>
 #include "../../../libs/base64.h"
-#include "../../../libs/basefunc_std.h"
+#include "../../../libs/xxx.h"
 #include "../../../libs/json/json/json.h"
 #include "../../../libs/json/json/nlohmann_json.hpp"
 #include "../../../libs/bitbase.h"
@@ -206,7 +206,7 @@ namespace storage
 
             bool read(const std::string& file)
             {
-                data = basefunc_std::read_file(file);
+                data = xxx::read_file(file);
                 currentFileSize = data.size();
 
                 return true;

@@ -1,7 +1,7 @@
 #ifndef GOST_CRYPT_INCLUDE
 #define GOST_CRYPT_INCLUDE
 
-#include "../basefunc_std.h"
+#include "../xxx.h"
 #include "../md5.h"
 
 namespace gost

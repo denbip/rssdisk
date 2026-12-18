@@ -23,7 +23,7 @@
 #include <deque>
 #include <condition_variable>
 
-#include "../basefunc_std.h"
+#include "../xxx.h"
 #include "../cryptopp_.h"
 #include "../DH/dh.h"
 #include "../bitbase.h"
@@ -32,7 +32,7 @@
 #include "../md5.h"
 #include "../thread_timer.h"
 #include "../gost_28147_89/gost_89.h"
-#include "../network/network_std.h"
+#include "../network/xcore_net.h"
 #include "../thread_worker.h"
 
 class tcp_client

@@ -22,17 +22,17 @@ bool hstf::init(const std::string& cfg, const std::string& ip)
     }
     catch(std::exception& ex)
     {
-        basefunc_std::cout(std::string("cant_load_settings ") + std::string(ex.what()), "hstf::init", basefunc_std::COLOR::RED_COL);
+        xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "hstf::init", xxx::COLOR::RED_COL);
         return false;
     }
 
-    basefunc_std::create_folder_recursive(path, 0);
+    xxx::create_folder_recursive(path, 0);
 
     std::string f { path + h_file };
 
-    if (basefunc_std::is_file(f))
+    if (xxx::is_file(f))
     {
-        content = basefunc_std::read_file(f);
+        content = xxx::read_file(f);
         if (content.size() % ssgmt != 0)
         {
             std::remove(f.c_str());
@@ -60,7 +60,7 @@ void hstf::add(const std::string& filename, std::int64_t tms, std::int64_t crc32
     while (a.size() < ssgmt) a += '\0';
 
     content += a;
-    basefunc_std::write_file_to_disk_a(f, a);
+    xxx::write_file_to_disk_a(f, a);
 }
 
 void hstf::clear()
@@ -73,7 +73,7 @@ void hstf::clear()
     {
         std::size_t d = (content.size() - size) / ssgmt;
         content = content.substr(d * ssgmt);
-        basefunc_std::write_file_to_disk(f, content);
+        xxx::write_file_to_disk(f, content);
     }
 }
 
@@ -87,11 +87,11 @@ std::string hstf::get(const std::string& qry) const
         auto fe = qry.find("&", f + 2);
         if (fe == std::string::npos)
         {
-            basefunc_std::stoi(qry.substr(f + 2), c);
+            xxx::stoi(qry.substr(f + 2), c);
         }
         else
         {
-            basefunc_std::stoi(qry.substr(f + 2, fe - (f + 2)), c);
+            xxx::stoi(qry.substr(f + 2, fe - (f + 2)), c);
         }
     }
 
@@ -147,7 +147,7 @@ bool hstf_client::init(const std::string& cfg, const std::string& ip, rssdisk::s
             }
         }
 
-        basefunc_std::create_folder_recursive(path + fldr, 0);
+        xxx::create_folder_recursive(path + fldr, 0);
 
         for (int i = 0; i < m.size(); ++i)
         {
@@ -171,7 +171,7 @@ bool hstf_client::init(const std::string& cfg, const std::string& ip, rssdisk::s
     }
     catch(std::exception& ex)
     {
-        basefunc_std::cout(std::string("cant_load_settings ") + std::string(ex.what()), "hstf_client::init", basefunc_std::COLOR::RED_COL);
+        xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "hstf_client::init", xxx::COLOR::RED_COL);
         return false;
     }
 

@@ -5,7 +5,7 @@
 #include <map>
 #include <mutex>
 #include <iostream>
-#include "basefunc_std.h"
+#include "xxx.h"
 #include "bitbase.h"
 
 template<class T_key, class T>
@@ -82,7 +82,7 @@ public:
         std::lock_guard<std::mutex> _{ lock };
         map.clear();
         times.clear();
-        basefunc_std::clear_map(map);
+        xxx::clear_map(map);
     }
 
     static time_t steady_clock_to_time_t( std::chrono::steady_clock::time_point t )

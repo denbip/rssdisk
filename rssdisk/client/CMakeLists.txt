@@ -11,10 +11,10 @@ add_custom_target(headers SOURCES ${LibFiles})
 set(PAHT_LIB "../../libs")
 
 file(GLOB LIB_FILES
-    "${PAHT_LIB}/basefunc_std.cpp"
+    "${PAHT_LIB}/xxx.cpp"
     "${PAHT_LIB}/commpression_zlib.cpp"
     "${PAHT_LIB}/json/jsoncpp.cpp"
-    "${PAHT_LIB}/network/network_std.cpp"
+    "${PAHT_LIB}/network/xcore_net.cpp"
     "${PAHT_LIB}/DH/dh.cpp"
     "${PAHT_LIB}/md5.cpp"
     "${PAHT_LIB}/network/tcp_client.cpp"

@@ -30,7 +30,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #include "../../libs/json/json/json.h"
 #include "../../libs/thread_timer.h"
 #include "../../libs/crc32.h"
-#include "../../libs/network/network_std.h"
+#include "../../libs/network/xcore_net.h"
 #include "../../libs/time_cache.h"
 #include "../../libs/date_time.h"
 #include "rssdisk_w_type.hpp"
@@ -358,7 +358,7 @@ namespace rssdisk
                 std::unique_lock<std::mutex> lock { mutexLock };
                 if (!freeCondition.wait_for(lock, std::chrono::seconds(5), [this](){ return inUse.empty(); }))
                 {
-                    basefunc_std::cout("Timeout reached", "~rssdisk::pool", basefunc_std::COLOR::RED_COL);
+                    xxx::cout("Timeout reached", "~rssdisk::pool", xxx::COLOR::RED_COL);
                     return false;
                 }
 

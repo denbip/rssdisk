@@ -1,7 +1,7 @@
 #ifndef HSTF_H
 #define HSTF_H
 
-#include "../../libs/basefunc_std.h"
+#include "../../libs/xxx.h"
 #include "../../libs/json/json/json.h"
 #include "../../libs/bitbase.h"
 #include "../../libs/base64.h"
@@ -64,7 +64,7 @@ private:
 
             t = new std::thread([this,_ip,_p,r_sett]()
             {
-                basefunc_std::stoi(basefunc_std::read_file(r_sett), remote);
+                xxx::stoi(xxx::read_file(r_sett), remote);
 
                 while (hstf_client::is_running.load(std::memory_order_acquire))
                 {
@@ -107,7 +107,7 @@ private:
                                 if (up != remote)
                                 {
                                     remote = up;
-                                    basefunc_std::write_file_to_disk(r_sett, std::to_string(remote));
+                                    xxx::write_file_to_disk(r_sett, std::to_string(remote));
                                 }
                             }
                         }
@@ -177,7 +177,7 @@ public:
         server.config.port = port;
         server.config.thread_pool_size = threads;
 
-        basefunc_std::cout("Http server started on port: " + std::to_string(port) + " wtih " + std::to_string(threads) + " threads", "start");
+        xxx::cout("Http server started on port: " + std::to_string(port) + " wtih " + std::to_string(threads) + " threads", "start");
 
         server.resource["^/hstf$"]["POST"] = [&](std::shared_ptr<HttpServer::Response> response, std::shared_ptr<HttpServer::Request> request)
         {

@@ -25,7 +25,7 @@
 #include <mutex>
 #include <unordered_map>
 #include <thread>
-#include "../basefunc_std.h"
+#include "../xxx.h"
 #include "../date_time.h"
 #include "../thread_worker.h"
 #include "../cryptopp_.h"
@@ -425,7 +425,7 @@ private:
         {
             if (epoll_ctl(epoll_fd, EPOLL_CTL_DEL, fd, nullptr) == -1)
             {
-                basefunc_std::log("Error to epoll_ctl EPOLL_CTL_DEL, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, basefunc_std::COLOR::RED_COL);
+                xxx::log("Error to epoll_ctl EPOLL_CTL_DEL, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
 
                 responce r;
                 r.status = todo::remove;

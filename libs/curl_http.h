@@ -27,7 +27,7 @@
 #include <unordered_map>
 #include <functional>
 
-#include "basefunc_std.h"
+#include "xxx.h"
 #include "ts_deque.h"
 #include "timer.h"
 
@@ -150,11 +150,11 @@ public:
 
     void add(const std::string& ip_port_)
     {
-        std::vector<std::string> exp = basefunc_std::split(ip_port_, ':');
+        std::vector<std::string> exp = xxx::split(ip_port_, ':');
         if (exp.size() == 2)
         {
             int port { 0 };
-            if (basefunc_std::stoi(exp[1], port))
+            if (xxx::stoi(exp[1], port))
             {
                 if (port > 0)
                 {
@@ -173,7 +173,7 @@ public:
 
         if (max_index == -1) return ip_port();
 
-        int rand = max_index == 0 ? 0 : basefunc_std::rand(0, max_index);
+        int rand = max_index == 0 ? 0 : xxx::rand(0, max_index);
 
         //search randomly
         ip_port ret;
@@ -377,7 +377,7 @@ public:
                 long http_code = get2(url_m, resp, 3);
                 if (http_code != -1)
                 {
-                    //basefunc_std::log(url_m, "finded_continue", true, basefunc_std::COLOR::GREEN_COL);
+                    //xxx::log(url_m, "finded_continue", true, xxx::COLOR::GREEN_COL);
 
                     std::lock_guard<std::mutex> lock_(curl_http::LOCK_IP_ARRAYS);
                     IP_ARRAYS[key].time_checked = std::chrono::steady_clock::now();
@@ -386,7 +386,7 @@ public:
                 }
             }
 
-            std::vector<std::string> exp = basefunc_std::split(mass, ',');
+            std::vector<std::string> exp = xxx::split(mass, ',');
             unsigned sz_exp = exp.size();
             for (unsigned i = 0; i < sz_exp; ++i)
             {
@@ -399,7 +399,7 @@ public:
                     item.ip = exp[i];
                     item.time_checked = std::chrono::steady_clock::now();
 
-                    //basefunc_std::log(url_m, "finded", true, basefunc_std::COLOR::GREEN_COL);
+                    //xxx::log(url_m, "finded", true, xxx::COLOR::GREEN_COL);
 
                     std::lock_guard<std::mutex> lock_(curl_http::LOCK_IP_ARRAYS);
                     IP_ARRAYS[key] = item;
@@ -408,11 +408,11 @@ public:
                 }
                 else
                 {
-                    basefunc_std::log("Server not seems to worked: " + url_m, "WORKED_SERVER_ERROR", true, basefunc_std::COLOR::RED_COL);
+                    xxx::log("Server not seems to worked: " + url_m, "WORKED_SERVER_ERROR", true, xxx::COLOR::RED_COL);
                 }
             }
 
-            basefunc_std::log("Cant find worked server: " + url, "WORKED_SERVER_ERROR", true, basefunc_std::COLOR::RED_COL);
+            xxx::log("Cant find worked server: " + url, "WORKED_SERVER_ERROR", true, xxx::COLOR::RED_COL);
 
             if (sz_exp > 0) //set first to worked
             {
@@ -441,7 +441,7 @@ public:
         std::thread t([=]
         {
 #ifdef DEBUG_QRY
-            basefunc_std::cout(simpleGet(url, timeOut, timeUotUSec), "curl_http::simpleGetUsync", basefunc_std::COLOR::YELLOW_COL);
+            xxx::cout(simpleGet(url, timeOut, timeUotUSec), "curl_http::simpleGetUsync", xxx::COLOR::YELLOW_COL);
 #else
             simpleGet(url, timeOut, timeUotUSec);
 #endif
@@ -589,7 +589,7 @@ public:
                     else if (swithc_ == sw::reading_option) swithc_ = sw::reading_option_full;
                     else if (swithc_ == sw::reading_option_full)
                     {
-                        basefunc_std::log("sw::reading_option_full " + url_string, "curl_http_parse_string", false, basefunc_std::COLOR::RED_COL);
+                        xxx::log("sw::reading_option_full " + url_string, "curl_http_parse_string", false, xxx::COLOR::RED_COL);
                         return it;
                     }
                     else if (swithc_ == sw::reading_value_to_qoute || swithc_ == sw::reading_value_to_space) readed += c;
@@ -604,7 +604,7 @@ public:
                         else if (readed.compare("d") == 0) swithc_read = sw_read::data;
                         else
                         {
-                            basefunc_std::log("sw::reading_option " + url_string + " at " + std::to_string(i) + " readed: " + readed, "curl_http_parse_string", false, basefunc_std::COLOR::RED_COL);
+                            xxx::log("sw::reading_option " + url_string + " at " + std::to_string(i) + " readed: " + readed, "curl_http_parse_string", false, xxx::COLOR::RED_COL);
                             return it;
                         }
 
@@ -617,7 +617,7 @@ public:
                         else if (readed.compare("data") == 0) swithc_read = sw_read::data;
                         else
                         {
-                            basefunc_std::log("sw::reading_option_full " + url_string, "curl_http_parse_string", false, basefunc_std::COLOR::RED_COL);
+                            xxx::log("sw::reading_option_full " + url_string, "curl_http_parse_string", false, xxx::COLOR::RED_COL);
                             return it;
                         }
 
@@ -677,7 +677,7 @@ public:
                         }
                         else
                         {
-                            basefunc_std::log("sw::reading_value_to_qoute " + url_string, "curl_http_parse_string", false, basefunc_std::COLOR::RED_COL);
+                            xxx::log("sw::reading_value_to_qoute " + url_string, "curl_http_parse_string", false, xxx::COLOR::RED_COL);
                             return it;
                         }
                     }
@@ -786,7 +786,7 @@ public:
     {
         std::string url = get_ip_from_array(url_);
 
-        basefunc_std::replaceAll(url, " ", "%20");
+        xxx::replaceAll(url, " ", "%20");
 
         init_curl();
 
@@ -825,7 +825,7 @@ public:
             /* Check for errors */
             if(res != CURLE_OK)
             {
-                basefunc_std::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_get", basefunc_std::COLOR::RED_COL);
+                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_get", xxx::COLOR::RED_COL);
             }
 
             /* always cleanup */
@@ -943,8 +943,8 @@ public:
     {
         std::string url = get_ip_from_array(url_);
 
-        basefunc_std::replaceAll(url, " ", "%20");
-        //basefunc_std::cout(url, "url");
+        xxx::replaceAll(url, " ", "%20");
+        //xxx::cout(url, "url");
 
         long ret_res = -1;
 
@@ -975,7 +975,7 @@ public:
 
             if (!custom_headers.empty())
             {
-                std::vector<std::string> exp = basefunc_std::split(custom_headers, '\n');
+                std::vector<std::string> exp = xxx::split(custom_headers, '\n');
                 for (const auto& it : exp)
                 {
                     if (it.empty()) continue;
@@ -1031,7 +1031,7 @@ public:
             /* Check for errors */
             if(res != CURLE_OK)
             {
-                basefunc_std::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_get", basefunc_std::COLOR::RED_COL);
+                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_get", xxx::COLOR::RED_COL);
             }
             else
             {
@@ -1092,7 +1092,7 @@ public:
 
             std::list<std::string> header;
 
-            auto exp = basefunc_std::split(custom_headers, '\n');
+            auto exp = xxx::split(custom_headers, '\n');
             for (const auto s : exp)
             {
                 if (!s.empty()) header.push_back(s);
@@ -1160,7 +1160,7 @@ public:
                 }
                 //headers = curl_slist_append(headers, "charsets: utf-8");
 
-                std::vector<std::string> exp = basefunc_std::split(custom_headers, '\n');
+                std::vector<std::string> exp = xxx::split(custom_headers, '\n');
                 for (const auto& it : exp)
                 {
                     if (it.empty()) continue;
@@ -1273,7 +1273,7 @@ public:
             /* Check for errors */
             if (res != CURLE_OK)
             {
-                basefunc_std::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_post", basefunc_std::COLOR::RED_COL);
+                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_post", xxx::COLOR::RED_COL);
             }
             else
             {
@@ -1350,7 +1350,7 @@ public:
                 }
                 //headers = curl_slist_append(headers, "charsets: utf-8");
 
-                std::vector<std::string> exp = basefunc_std::split(custom_headers, '\n');
+                std::vector<std::string> exp = xxx::split(custom_headers, '\n');
                 for (const auto& it : exp)
                 {
                     if (it.empty()) continue;
@@ -1486,7 +1486,7 @@ public:
             /* Check for errors */
             if (res != CURLE_OK)
             {
-                basefunc_std::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_post", basefunc_std::COLOR::RED_COL);
+                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_post", xxx::COLOR::RED_COL);
             }
             else
             {
@@ -1533,7 +1533,7 @@ public:
             int res_init = thread_setup();
             if (res_init == 0)
             {
-                basefunc_std::log("Error init multithreaded ssl", "curl_ssl", true, basefunc_std::COLOR::RED_COL);
+                xxx::log("Error init multithreaded ssl", "curl_ssl", true, xxx::COLOR::RED_COL);
             }
 #endif
 

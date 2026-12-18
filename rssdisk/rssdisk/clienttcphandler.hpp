@@ -1,7 +1,7 @@
 #ifndef CLIENT_TCP_HANDLER_H
 #define CLIENT_TCP_HANDLER_H
 
-#include "../../libs/basefunc_std.h"
+#include "../../libs/xxx.h"
 #include "../../libs/timer.h"
 #include "../../libs/json/json/json.h"
 #include "../../libs/network/epoll_v2.hpp"
@@ -49,16 +49,16 @@ public:
                     if (serverConfig.secure_conf.auth.empty())
                     {
                         client.is_authorized = true;
-                        basefunc_std::cout("Success", "client_auth");
+                        xxx::cout("Success", "client_auth");
                     }
                     else if (serverConfig.secure_conf.auth.compare(message) == 0)
                     {
                         client.is_authorized = true;
-                        basefunc_std::cout("Success", "client_auth");
+                        xxx::cout("Success", "client_auth");
                     }
                     else
                     {
-                        basefunc_std::cout("Fail", "client_auth", basefunc_std::COLOR::RED_COL);
+                        xxx::cout("Fail", "client_auth", xxx::COLOR::RED_COL);
                     }
                 }
                 else
@@ -86,7 +86,7 @@ public:
                             std::string query = message.substr(7);
 
                             std::int32_t queryTypeInt { 0 };
-                            basefunc_std::stoi(queryType, queryTypeInt);
+                            xxx::stoi(queryType, queryTypeInt);
 
                             switch (queryTypeInt)
                             {
@@ -247,7 +247,7 @@ public:
 
                                     Json::Value res;
 
-                                    std::vector<std::string> files = basefunc_std::split(query, ',');
+                                    std::vector<std::string> files = xxx::split(query, ',');
                                     std::string content;
                                     for (const auto& file : files)
                                     {
@@ -309,7 +309,7 @@ public:
                                 case 13: //listen events
                                 {
                                     std::vector<std::int32_t> v;
-                                    basefunc_std::get_vector_from_string(query, v);
+                                    xxx::get_vector_from_string(query, v);
                                     std::unordered_set<std::int32_t> s;
                                     for (auto i = 1; i < v.size(); ++i)
                                     {
@@ -317,7 +317,7 @@ public:
                                     }
 
                                     responder.listen_events(fileDescriptor, s);
-                                    basefunc_std::cout("Event listener", "New event listener has been registred");
+                                    xxx::cout("Event listener", "New event listener has been registred");
 
                                     std::this_thread::sleep_for(std::chrono::milliseconds(100));
 
@@ -405,18 +405,18 @@ public:
 
                             if (timerInstance.elapsed_mili() > 1000)
                             {
-                                if (query.size() <= 1000) basefunc_std::log(std::to_string(timerInstance.elapsed_mili()) + "ms queryType=" + queryType + "&query=" + query, "$date/long_query");
-                                else basefunc_std::log(std::to_string(timerInstance.elapsed_mili()) + "ms queryType=" + queryType + "&query=" + query.substr(0, 1000) + "&querySize=" + std::to_string(query.size()), "$date/long_query");
+                                if (query.size() <= 1000) xxx::log(std::to_string(timerInstance.elapsed_mili()) + "ms queryType=" + queryType + "&query=" + query, "$date/long_query");
+                                else xxx::log(std::to_string(timerInstance.elapsed_mili()) + "ms queryType=" + queryType + "&query=" + query.substr(0, 1000) + "&querySize=" + std::to_string(query.size()), "$date/long_query");
                             }
                         };
 
                         if (currentWorks >= totalWorks)
                         {
-                            basefunc_std::log("currentWorks=" + std::to_string(currentWorks) + " total=" + std::to_string(totalWorks), "$date/full_thread_stack_tcp");
+                            xxx::log("currentWorks=" + std::to_string(currentWorks) + " total=" + std::to_string(totalWorks), "$date/full_thread_stack_tcp");
                         }
                         if (workerCurrentWorks >= workerTotalWorks)
                         {
-                            basefunc_std::log("currentWorks=" + std::to_string(workerCurrentWorks) + " total=" + std::to_string(workerTotalWorks), "$date/full_thread_stack_worker");
+                            xxx::log("currentWorks=" + std::to_string(workerCurrentWorks) + " total=" + std::to_string(workerTotalWorks), "$date/full_thread_stack_worker");
                         }
 
                         workerThreadPool->push_back(std::move(task));
@@ -424,7 +424,7 @@ public:
                     else if (message.size() == 2 && message.compare("06") == 0)
                     {
                         responder.listen_events(fileDescriptor, { });
-                        basefunc_std::cout("Event listener", "New event listener has been registered");
+                        xxx::cout("Event listener", "New event listener has been registered");
                     }
                 }
             };

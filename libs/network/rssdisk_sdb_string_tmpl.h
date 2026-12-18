@@ -88,7 +88,7 @@ namespace sdb
                         reads[d].push_back(r_i.ip);
                     }
 
-                    basefunc_std::cout("Read status " + std::to_string(static_cast<int>(read)) + " count " + std::to_string(indexex.size()) + ". Reads differents: " + std::to_string(reads.size()), "sdb::string::process");
+                    xxx::cout("Read status " + std::to_string(static_cast<int>(read)) + " count " + std::to_string(indexex.size()) + ". Reads differents: " + std::to_string(reads.size()), "sdb::string::process");
 
                     if (reads.size() == 1)
                     {
@@ -176,10 +176,10 @@ namespace sdb
                         std::set<std::string> ips_str;
                         for (const auto& it : only_ips_w)
                         {
-                            ips_str.emplace(network_std::inet_ntoa(it));
+                            ips_str.emplace(xcore::net::inet_ntoa(it));
                         }
 
-                        basefunc_std::cout("Fetched ok " + std::to_string(ok_fetch) + " from " + d.get_date_time() + " " + basefunc_std::get_string_from_set(ips_str), "sdb::string::process");
+                        xxx::cout("Fetched ok " + std::to_string(ok_fetch) + " from " + d.get_date_time() + " " + xxx::get_string_from_set(ips_str), "sdb::string::process");
 
                         if (ok_fetch)
                         {
@@ -226,11 +226,11 @@ namespace sdb
 
                     if (new_header.date_ >= date_time::current_date_time().date_)
                     {
-                        basefunc_std::cout("Up to date", "sdb::string::process");
+                        xxx::cout("Up to date", "sdb::string::process");
                         new_header = last_updated;
                     }
 
-                    basefunc_std::cout("Readed last_updated " + last_updated.get_date_time() + " from " + std::to_string(only_ips_w.size()) + " servers", "sdb::string::process");
+                    xxx::cout("Readed last_updated " + last_updated.get_date_time() + " from " + std::to_string(only_ips_w.size()) + " servers", "sdb::string::process");
 
                     streamer<rssdisk::sdb::info::bytes_string> str;
                     for (const auto& it : new_data)
@@ -289,7 +289,7 @@ namespace sdb
                     rssdisk::client::write_info resp = g->write_file(rssdisk::w_type::sdb, db_name, rssdisk::client::prepare_sdb(str.get(), settings), w_opt);
                     if (resp.writed_count != w_opt.only_ips.size())
                     {
-                        basefunc_std::cout("Writed_count " + std::to_string(resp.writed_count) + " resp.writed_ips " + basefunc_std::get_string_from_set(resp.writed_ips) + " str.get() " + std::to_string(str.get().size()), "sdb::string::process", basefunc_std::COLOR::RED_COL);
+                        xxx::cout("Writed_count " + std::to_string(resp.writed_count) + " resp.writed_ips " + xxx::get_string_from_set(resp.writed_ips) + " str.get() " + std::to_string(str.get().size()), "sdb::string::process", xxx::COLOR::RED_COL);
                     }
 
                     for (const auto& wit : resp.writed_ips)

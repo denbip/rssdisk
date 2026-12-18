@@ -1,16 +1,16 @@
-#include "basefunc_std.h"
+#include "xxx.h"
 
 
-std::mutex basefunc_std::mutex_log;
-std::string basefunc_std::db_path_log = "/var/log/_LOG/";
+std::mutex xxx::mutex_log;
+std::string xxx::db_path_log = "/var/log/_LOG/";
 
-std::thread basefunc_std::thread_log_flush;
-std::atomic<bool> basefunc_std::is_log_thread_started;
+std::thread xxx::thread_log_flush;
+std::atomic<bool> xxx::is_log_thread_started;
 
-std::map<std::string, std::vector<std::string> > basefunc_std::map_log;
- std::vector<std::string> basefunc_std::created_patheth;
+std::map<std::string, std::vector<std::string> > xxx::map_log;
+ std::vector<std::string> xxx::created_patheth;
 
-basefunc_std::basefunc_std()
+xxx::xxx()
 {
 
 }
@@ -18,7 +18,7 @@ basefunc_std::basefunc_std()
 /**
  * EXEC CMD AND RETURN OUTPUT
  */
-std::string basefunc_std::execCMD(const std::string& cmd)
+std::string xxx::execCMD(const std::string& cmd)
 {
     FILE* pipe = popen(cmd.c_str(), "r");
 
@@ -38,7 +38,7 @@ std::string basefunc_std::execCMD(const std::string& cmd)
 /**
  * EXPLODE SKIP EMPTY (slowest version)
  */
-std::vector<std::string> basefunc_std::split_regex(const std::string &s, const std::string& delim) noexcept
+std::vector<std::string> xxx::split_regex(const std::string &s, const std::string& delim) noexcept
 {
     std::vector<std::string> elems;
 
@@ -54,7 +54,7 @@ std::vector<std::string> basefunc_std::split_regex(const std::string &s, const s
     return elems;
 }
 
-std::ostream& basefunc_std::cout(const std::string& text, const std::string& header, COLOR col, bool flush) noexcept
+std::ostream& xxx::cout(const std::string& text, const std::string& header, COLOR col, bool flush) noexcept
 {
 #ifndef NO_BASEFUCN_STD_COUT
     if (header.compare("") != 0)
@@ -98,7 +98,7 @@ std::ostream& basefunc_std::cout(const std::string& text, const std::string& hea
 /**
  * СУЩЕСТВЕТ ЛИ ФАЙЛ
  */
-bool basefunc_std::fileExists(const std::string& name)
+bool xxx::fileExists(const std::string& name)
 {
     if (FILE *file = fopen(name.c_str(), "r"))
     {
@@ -111,7 +111,7 @@ bool basefunc_std::fileExists(const std::string& name)
     }
 }
 
-std::vector<std::string> basefunc_std::read_files_in_folder(const std::string& folder)
+std::vector<std::string> xxx::read_files_in_folder(const std::string& folder)
 {
     std::vector<std::string> ret;
     DIR *dpdf = opendir(folder.c_str());
@@ -131,9 +131,9 @@ std::vector<std::string> basefunc_std::read_files_in_folder(const std::string& f
     return ret;
 }
 
-void basefunc_std::chmod_recursive(const std::string& fileName, const std::string& mode)
+void xxx::chmod_recursive(const std::string& fileName, const std::string& mode)
 {
-    std::vector<std::string> exp = basefunc_std::split(fileName, '/');
+    std::vector<std::string> exp = xxx::split(fileName, '/');
     unsigned sz = exp.size();
     std::string addedPath = "/";
 
@@ -148,9 +148,9 @@ void basefunc_std::chmod_recursive(const std::string& fileName, const std::strin
     }
 }
 
-void basefunc_std::create_folder_recursive(const std::string& fileName, unsigned start_from, bool create_last)
+void xxx::create_folder_recursive(const std::string& fileName, unsigned start_from, bool create_last)
 {
-    std::vector<std::string> exp = basefunc_std::split(fileName, '/');
+    std::vector<std::string> exp = xxx::split(fileName, '/');
     unsigned sz = exp.size();
     std::string addedPath = "/";
 
@@ -170,7 +170,7 @@ void basefunc_std::create_folder_recursive(const std::string& fileName, unsigned
 /**
  * СОЗДАТЬ ПАПКУ
  */
-void basefunc_std::createFolder(const char *path)
+void xxx::createFolder(const char *path)
 {
     //Making DIR if not exists for log files
     DIR *pDir;
@@ -187,16 +187,16 @@ void basefunc_std::createFolder(const char *path)
     else (void) closedir (pDir);
 }
 
-void basefunc_std::check_system(bool exit_)
+void xxx::check_system(bool exit_)
 {
     if (sizeof(int) != sizeof(std::int32_t))
     {
-        basefunc_std::log("size of int " + std::to_string(sizeof(int)) + " required 4 bytes", "system", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("size of int " + std::to_string(sizeof(int)) + " required 4 bytes", "system", true, xxx::COLOR::RED_COL);
         if (exit_) exit(0);
     }
     if (sizeof(long) != sizeof(std::int64_t))
     {
-        basefunc_std::log("size of long " + std::to_string(sizeof(long)) + " required 8 bytes", "system", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("size of long " + std::to_string(sizeof(long)) + " required 8 bytes", "system", true, xxx::COLOR::RED_COL);
         if (exit_) exit(0);
     }
 
@@ -205,7 +205,7 @@ void basefunc_std::check_system(bool exit_)
     int r = getrlimit(RLIMIT_NOFILE, &lim);
     if (r == -1)
     {
-        basefunc_std::log("NOFILE cant read errno: " + std::to_string(errno), "system", true, basefunc_std::COLOR::RED_COL);
+        xxx::log("NOFILE cant read errno: " + std::to_string(errno), "system", true, xxx::COLOR::RED_COL);
     }
     else
     {
@@ -213,7 +213,7 @@ void basefunc_std::check_system(bool exit_)
         constexpr auto min = 40000U;
         if (lim.rlim_cur < min)
         {
-            basefunc_std::log("NOFILE rlimit too low: " + std::to_string(lim.rlim_cur) + ", minimum: " + std::to_string(min), "system", true, basefunc_std::COLOR::RED_COL);
+            xxx::log("NOFILE rlimit too low: " + std::to_string(lim.rlim_cur) + ", minimum: " + std::to_string(min), "system", true, xxx::COLOR::RED_COL);
             if (exit_) exit(0);
         }
         #endif
@@ -226,23 +226,23 @@ void basefunc_std::check_system(bool exit_)
 
         if (str.compare("0\n") == 0)
         {
-            basefunc_std::cout("sysctl entry net.ipv4.tcp_syncookies is set to 0.\n"
+            xxx::cout("sysctl entry net.ipv4.tcp_syncookies is set to 0.\n"
                                "For better performance, set following parameter on sysctl is strongly recommended:\n"
-                               "net.ipv4.tcp_syncookies=1", "system", basefunc_std::COLOR::RED_COL);
+                               "net.ipv4.tcp_syncookies=1", "system", xxx::COLOR::RED_COL);
         }
     }
     catch (const std::system_error& e)
     {
-        basefunc_std::cout("Unable to check if net.ipv4.tcp_syncookies is set {}", "system", basefunc_std::COLOR::RED_COL);
+        xxx::cout("Unable to check if net.ipv4.tcp_syncookies is set {}", "system", xxx::COLOR::RED_COL);
     }
 }
 
-std::string basefunc_std::get_path_log() noexcept
+std::string xxx::get_path_log() noexcept
 {
     return db_path_log;
 }
 
-void basefunc_std::set_path_log(const std::string& p, bool start_thread_log_flush) noexcept
+void xxx::set_path_log(const std::string& p, bool start_thread_log_flush) noexcept
 {
     db_path_log = p;
     createFolder(db_path_log.c_str());
@@ -270,7 +270,7 @@ void basefunc_std::set_path_log(const std::string& p, bool start_thread_log_flus
     }
 }
 
-void basefunc_std::stop_log_thread()
+void xxx::stop_log_thread()
 {
     if (is_log_thread_started)
     {
@@ -282,13 +282,13 @@ void basefunc_std::stop_log_thread()
 /**
  * ФЛУШ ЛОГА НА ДИСК
  */
-void basefunc_std::log_flush()
+void xxx::log_flush()
 {
     std::lock_guard<std::mutex> lock(mutex_log);
 
     for (auto it = map_log.begin(); it != map_log.end(); ++it)
     {
-#ifndef basefunc_std_no_fstream
+#ifndef xxx_no_fstream
         try
         {
             std::fstream file(it->first, std::ios::out | std::ios::app); // | std::ios::binary
@@ -323,11 +323,11 @@ void basefunc_std::log_flush()
 /**
  * LOG
  */
-void basefunc_std::log(const std::string& txt, std::string fileName, bool flush_im, COLOR col) noexcept
+void xxx::log(const std::string& txt, std::string fileName, bool flush_im, COLOR col) noexcept
 {
     if (col != COLOR::NONE)
     {
-        basefunc_std::cout(txt, fileName, col);
+        xxx::cout(txt, fileName, col);
     }
 
     time_t t = time(nullptr);
@@ -353,26 +353,26 @@ void basefunc_std::log(const std::string& txt, std::string fileName, bool flush_
 
     delete now;
 
-    basefunc_std::replaceAll(fileName, "$date_ym", date_ym);
-    basefunc_std::replaceAll(fileName, "$date", date_now);
-    basefunc_std::replaceAll(fileName, "$time", time_now);
+    xxx::replaceAll(fileName, "$date_ym", date_ym);
+    xxx::replaceAll(fileName, "$date", date_now);
+    xxx::replaceAll(fileName, "$time", time_now);
 
     std::string txt_to_write = txt + " " + date_now + " " + time_now_full + "\r\n";
-    std::string full_filename = basefunc_std::db_path_log + fileName;
+    std::string full_filename = xxx::db_path_log + fileName;
 
     std::lock_guard<std::mutex> lock(mutex_log);
 
     //СОЗДАЕМ ПАПКИ
     if (std::find(created_patheth.begin(), created_patheth.end(), fileName) == created_patheth.end())
     {
-        std::vector<std::string> exp = basefunc_std::split(fileName, '/');
+        std::vector<std::string> exp = xxx::split(fileName, '/');
         int sz = exp.size();
         std::string addedPath = "";
 
         for (int i = 0; i < sz - 1; ++i)
         {
             addedPath += exp.at(i);
-            std::string path_dir = basefunc_std::db_path_log + addedPath;
+            std::string path_dir = xxx::db_path_log + addedPath;
 
             createFolder(path_dir.c_str());
 
@@ -384,7 +384,7 @@ void basefunc_std::log(const std::string& txt, std::string fileName, bool flush_
 
     if (flush_im) //ЗАПИСЬ НЕМЕДЛЕННО
     {
-#ifndef basefunc_std_no_fstream
+#ifndef xxx_no_fstream
         try
         {
             std::fstream file(full_filename, std::ios::out | std::ios::app); // | std::ios::binary
@@ -413,13 +413,13 @@ void basefunc_std::log(const std::string& txt, std::string fileName, bool flush_
 /**
  * LOG
  */
-void basefunc_std::log(const std::string& txt, std::string header, std::string fileName, bool flush_im, COLOR col) noexcept
+void xxx::log(const std::string& txt, std::string header, std::string fileName, bool flush_im, COLOR col) noexcept
 {
-    basefunc_std::cout(txt, header, col, flush_im);
-    basefunc_std::log(txt, fileName, flush_im, COLOR::NONE);
+    xxx::cout(txt, header, col, flush_im);
+    xxx::log(txt, fileName, flush_im, COLOR::NONE);
 }
 
-std::string basefunc_std::generate_pass(int len, bool use_lower_case)
+std::string xxx::generate_pass(int len, bool use_lower_case)
 {
     auto get_rand = [](int f, int t) -> int
     {
@@ -444,7 +444,7 @@ std::string basefunc_std::generate_pass(int len, bool use_lower_case)
     return pass;
 }
 
-std::string basefunc_std::generate_pass_wb(int len)
+std::string xxx::generate_pass_wb(int len)
 {
     auto get_rand = [](int f, int t) -> int
     {
@@ -461,7 +461,7 @@ std::string basefunc_std::generate_pass_wb(int len)
     std::string pass;
     for (int i = 0; i < len; ++i)
     {
-        std::int32_t n { basefunc_std::rand(0, 100) % nc };
+        std::int32_t n { xxx::rand(0, 100) % nc };
 
         if (i >= len - nc && nn.size() < nc)
         {
@@ -486,7 +486,7 @@ std::string basefunc_std::generate_pass_wb(int len)
     return pass;
 }
 
-std::string basefunc_std::generate_uuid_v4()
+std::string xxx::generate_uuid_v4()
 {
     static std::random_device              rd;
     static std::mt19937                    gen(rd());
@@ -522,7 +522,7 @@ std::string basefunc_std::generate_uuid_v4()
 /**
  * REPLACE ALL
  */
-void basefunc_std::replaceAll(std::string &s, const std::string &search, const std::string &replace) noexcept
+void xxx::replaceAll(std::string &s, const std::string &search, const std::string &replace) noexcept
 {
     for (size_t pos = 0; ; pos += replace.length())
     {
@@ -534,7 +534,7 @@ void basefunc_std::replaceAll(std::string &s, const std::string &search, const s
     }
 }
 
-void basefunc_std::replaceAll(std::string &s, const char &search, const char &replace) noexcept
+void xxx::replaceAll(std::string &s, const char &search, const char &replace) noexcept
 {
     for (size_t pos = 0; ; pos += 1)
     {
@@ -546,7 +546,7 @@ void basefunc_std::replaceAll(std::string &s, const char &search, const char &re
     }
 }
 
-void basefunc_std::removeAll(std::string &s, const char search) noexcept
+void xxx::removeAll(std::string &s, const char search) noexcept
 {
     for (size_t pos = 0; ; pos += 1)
     {
@@ -557,7 +557,7 @@ void basefunc_std::removeAll(std::string &s, const char search) noexcept
     }
 }
 
-std::string basefunc_std::read_file(const std::string& path)
+std::string xxx::read_file(const std::string& path)
 {
     std::string ret;
 
@@ -575,14 +575,14 @@ std::string basefunc_std::read_file(const std::string& path)
     return ret;
 }
 
-bool basefunc_std::is_file(const std::string& path)
+bool xxx::is_file(const std::string& path)
 {
     struct stat path_stat;
     stat(path.c_str(), &path_stat);
     return S_ISREG(path_stat.st_mode);
 }
 
-bool basefunc_std::is_directory(const std::string& path)
+bool xxx::is_directory(const std::string& path)
 {
     struct stat path_stat;
     stat(path.c_str(), &path_stat);
@@ -602,7 +602,7 @@ bool basefunc_std::is_directory(const std::string& path)
  *	 save_buffer - буфер,куда следует сохранить параметр
  *возвращаемое значение - код ошибки
  */
-int basefunc_std::read_settings(std::string fileName, std::string sect_name, std::string parm_name, std::string& save_buffer, bool exit_, bool cout_)
+int xxx::read_settings(std::string fileName, std::string sect_name, std::string parm_name, std::string& save_buffer, bool exit_, bool cout_)
 {
     FILE *cfg_file;	 /*указатель на конфигурационный файл*/
     char Order[100000];	 /*имя секции*/
@@ -617,8 +617,8 @@ int basefunc_std::read_settings(std::string fileName, std::string sect_name, std
     cfg_file=fopen(fileName.c_str(), "r");
     if(cfg_file==NULL)
     {
-        basefunc_std::log("basefunc_std::read_settings cant open file " + fileName, "basefunc_std_read_settings");
-        basefunc_std::cout("Cant open file " + fileName, "basefunc_std::read_settings", basefunc_std::COLOR::RED_COL);
+        xxx::log("xxx::read_settings cant open file " + fileName, "xxx_read_settings");
+        xxx::cout("Cant open file " + fileName, "xxx::read_settings", xxx::COLOR::RED_COL);
         if (exit_) exit(0);
         return -1;
     }
@@ -676,8 +676,8 @@ int basefunc_std::read_settings(std::string fileName, std::string sect_name, std
     {
         if (cout_)
         {
-            basefunc_std::log("basefunc_std::read_settings cant read " + parm_name + " in section " + sect_name + " in file " + fileName, "basefunc_std_read_settings");
-            basefunc_std::cout("Cant read " + parm_name + " in section " + sect_name + " in file " + fileName, "basefunc_std::read_settings", basefunc_std::COLOR::RED_COL);
+            xxx::log("xxx::read_settings cant read " + parm_name + " in section " + sect_name + " in file " + fileName, "xxx_read_settings");
+            xxx::cout("Cant read " + parm_name + " in section " + sect_name + " in file " + fileName, "xxx::read_settings", xxx::COLOR::RED_COL);
         }
 
         if (exit_) exit(0);
@@ -686,26 +686,26 @@ int basefunc_std::read_settings(std::string fileName, std::string sect_name, std
     return num_char;
 }
 
-void basefunc_std::set_timer_to_kill(std::int32_t sec_to_wait)
+void xxx::set_timer_to_kill(std::int32_t sec_to_wait)
 {
     std::string file_check { std::string(program_invocation_name) + "_autostop" };
-    if (!basefunc_std::is_file(file_check))
+    if (!xxx::is_file(file_check))
     {
         std::string tm { std::to_string(time(0) + sec_to_wait) };
-        basefunc_std::write_file_to_disk(file_check, tm);
+        xxx::write_file_to_disk(file_check, tm);
     }
 }
 
-void basefunc_std::kill_check(int argc, char *argv[])
+void xxx::kill_check(int argc, char *argv[])
 {
     if(argc >= 2) //Kill if command is stop
     {
-        if (strcmp(argv[1], "stop") == 0) basefunc_std::killbrothers(1);
+        if (strcmp(argv[1], "stop") == 0) xxx::killbrothers(1);
     }
-    basefunc_std::killbrothers(0);
+    xxx::killbrothers(0);
 }
 
-bool basefunc_std::killbrothers(const int flag) //Kill or find samename process
+bool xxx::killbrothers(const int flag) //Kill or find samename process
 {
     DIR *dir;
     struct dirent *de;
@@ -737,7 +737,7 @@ bool basefunc_std::killbrothers(const int flag) //Kill or find samename process
             if(flag == 1)
             {
                 kill(pid, SIGTERM);
-                //basefunc_std::execCMD("kill -9 " + std::to_string(pid));
+                //xxx::execCMD("kill -9 " + std::to_string(pid));
             }
             isExit = true; //hujnja kakaja to
         }
@@ -756,10 +756,10 @@ bool basefunc_std::killbrothers(const int flag) //Kill or find samename process
         }
     }
 
-    if (basefunc_std::is_file(file_check))
+    if (xxx::is_file(file_check))
     {
         std::int64_t tm { 0 };
-        basefunc_std::stoi(basefunc_std::read_file(file_check), tm);
+        xxx::stoi(xxx::read_file(file_check), tm);
         if (tm > 0)
         {
             if (time(0) >= tm)
@@ -783,7 +783,7 @@ bool basefunc_std::killbrothers(const int flag) //Kill or find samename process
         if (kill_9)
         {
             kill(pid, SIGKILL);
-            //basefunc_std::execCMD("kill -9 " + std::to_string(pid));
+            //xxx::execCMD("kill -9 " + std::to_string(pid));
             //std::this_thread::sleep_for(std::chrono::seconds(1));
         }
 
@@ -794,7 +794,7 @@ bool basefunc_std::killbrothers(const int flag) //Kill or find samename process
         if (kill_9)
         {
             kill(pid, SIGKILL);
-            //basefunc_std::execCMD("kill -9 " + std::to_string(pid));
+            //xxx::execCMD("kill -9 " + std::to_string(pid));
             //std::this_thread::sleep_for(std::chrono::seconds(1));
         }
         std::cout << "programm is already running ..." << std::endl;
@@ -804,7 +804,7 @@ bool basefunc_std::killbrothers(const int flag) //Kill or find samename process
     return true;
 }
 
-void basefunc_std::readname(char *name, pid_t pid) //Read from  /proc/...
+void xxx::readname(char *name, pid_t pid) //Read from  /proc/...
 {
         char *pp = name, byte, path[256];
         int cntr = 0, file;
@@ -822,7 +822,7 @@ void basefunc_std::readname(char *name, pid_t pid) //Read from  /proc/...
 /**
  * РАСЖАТЬ КЛЮЧ
  */
-std::string basefunc_std::uncompress_number(const std::string& k)
+std::string xxx::uncompress_number(const std::string& k)
 {
     std::string ret = "";
 
@@ -840,7 +840,7 @@ std::string basefunc_std::uncompress_number(const std::string& k)
 /**
  * СЖАТЬ КЛЮЧ
  */
-std::string basefunc_std::compress_number(const std::string& k)
+std::string xxx::compress_number(const std::string& k)
 {
     std::string ret = "";
 
@@ -849,7 +849,7 @@ std::string basefunc_std::compress_number(const std::string& k)
     for (; i < sz - 1; i += 2)
     {
         int c = 0;
-        if (basefunc_std::stoi(k.substr(i, 2), c))
+        if (xxx::stoi(k.substr(i, 2), c))
         {
             if ((c >= 65 && c <= 90) || (c >= 97 && c <= 99)) ret += (char)c;
             else ret += k.substr(i, 2);
@@ -865,7 +865,7 @@ std::string basefunc_std::compress_number(const std::string& k)
 /**
  * УРЛ ДЕКОДЕ
  */
-std::string basefunc_std::url_decode(const std::string &SRC) noexcept
+std::string xxx::url_decode(const std::string &SRC) noexcept
 {
     std::string ret;
     char ch;
@@ -893,7 +893,7 @@ std::string basefunc_std::url_decode(const std::string &SRC) noexcept
     return (ret);
 }
 
-std::string basefunc_std::url_encode(const std::string& value)
+std::string xxx::url_encode(const std::string& value)
 {
     std::ostringstream escaped;
     escaped.fill('0');
@@ -920,7 +920,7 @@ std::string basefunc_std::url_encode(const std::string& value)
 /**
  * РАССТОЯНИЕ МЕЖДУ ТОЧКАМИ В МЕТРАХ
  */
-int basefunc_std::distance_map(double a1, double b1, double a2, double b2)
+int xxx::distance_map(double a1, double b1, double a2, double b2)
 {
     //to radians
     long double lat1 = a1 * M_PI / 180;
@@ -946,7 +946,7 @@ int basefunc_std::distance_map(double a1, double b1, double a2, double b2)
     return (int) round(dist);
 }
 
-std::wstring basefunc_std::utf8_to_utf16(const std::string& utf8)
+std::wstring xxx::utf8_to_utf16(const std::string& utf8)
 {
     std::vector<unsigned long> unicode;
     size_t i = 0;
@@ -1017,7 +1017,7 @@ std::wstring basefunc_std::utf8_to_utf16(const std::string& utf8)
     return utf16;
 }
 
-std::string basefunc_std::format(const std::string fmt_str, ...)
+std::string xxx::format(const std::string fmt_str, ...)
 {
     //Reserve two times as much as the length of the fmt_str
     int final_n, n = ((int)fmt_str.size()) * 2;
@@ -1039,14 +1039,14 @@ std::string basefunc_std::format(const std::string fmt_str, ...)
     return std::string(formatted.get());
 }
 
-void basefunc_std::cout_mem_usage()
+void xxx::cout_mem_usage()
 {
     long rss, vm;
-    basefunc_std::process_mem_usage(vm, rss);
-    basefunc_std::cout(std::to_string(rss) + "Mb", "rss");
+    xxx::process_mem_usage(vm, rss);
+    xxx::cout(std::to_string(rss) + "Mb", "rss");
 }
 
-void basefunc_std::process_mem_usage(long& vm_usage, long& resident_set)
+void xxx::process_mem_usage(long& vm_usage, long& resident_set)
 {
    using std::ios_base;
    using std::ifstream;

@@ -362,7 +362,7 @@ namespace json
                 }
 
                 //std::cout << data_size << " " << sz_of_index << " " << index_bytes << " " << delimeter << " " << row_size_type << " " <<
-                //             index_char << " " << index_char_no_whitespace << " " << sz_fields << " " << basefunc_std::get_string_from_set(fields) << std::endl;
+                //             index_char << " " << index_char_no_whitespace << " " << sz_fields << " " << xxx::get_string_from_set(fields) << std::endl;
 
             }
 

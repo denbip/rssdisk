@@ -9,11 +9,11 @@ server::server(const std::string& config_path_) : config_path(config_path_)
 
 bool server::init_server_settings()
 {
-    basefunc_std::cout("Reading settings...", "rssdisk");
+    xxx::cout("Reading settings...", "rssdisk");
 
     std::string self_ip { self_name };
 
-    if (self_ip.empty()) basefunc_std::read_settings(config_path + "self.conf", "main", "ip", self_ip);
+    if (self_ip.empty()) xxx::read_settings(config_path + "self.conf", "main", "ip", self_ip);
 
     if (!self_ip.empty())
     {
@@ -49,7 +49,7 @@ bool server::init_server_settings()
                 }
                 if (!config_loaded.tmp_conf.hdd_path.empty())
                 {
-                    basefunc_std::create_folder_recursive(config_loaded.tmp_conf.hdd_path, 0);
+                    xxx::create_folder_recursive(config_loaded.tmp_conf.hdd_path, 0);
                 }
 
                 auto& jtcp = j["tcp"];
@@ -72,7 +72,7 @@ bool server::init_server_settings()
                 }
                 config_loaded.secure_conf.gost_enc = j["secure"].get("gost_enc", false).asBool();
 
-                if (!config_loaded.ttl_conf.p.empty()) basefunc_std::create_folder_recursive(config_loaded.ttl_conf.p, 0);
+                if (!config_loaded.ttl_conf.p.empty()) xxx::create_folder_recursive(config_loaded.ttl_conf.p, 0);
 
                 config_loaded.dirs.clear();
 
@@ -94,7 +94,7 @@ bool server::init_server_settings()
                         std::string str_trash = d["max_size_b"].asString();
                         if (!str_trash.empty())
                         {
-                            basefunc_std::stoi(str_trash.substr(0, str_trash.size() - 1), dir.max_size_b);
+                            xxx::stoi(str_trash.substr(0, str_trash.size() - 1), dir.max_size_b);
 
                             char l = str_trash[str_trash.size() - 1];
                             if (l == 'g' || l == 'G')
@@ -120,17 +120,17 @@ bool server::init_server_settings()
 
                     if (!dir.p.empty())
                     {
-                        basefunc_std::create_folder_recursive(dir.p, 0);
+                        xxx::create_folder_recursive(dir.p, 0);
                         for (std::int32_t i = 0; i < count_segment_folders; ++i)
                         {
-                            basefunc_std::createFolder((dir.p + "/" + std::to_string(i)).c_str());
+                            xxx::createFolder((dir.p + "/" + std::to_string(i)).c_str());
                         }
                     }
 
                     //control unique path
                     if (path_control.count(dir.p) != 0)
                     {
-                        basefunc_std::cout(dir.p + " was already added", "rssdisk", basefunc_std::COLOR::RED_COL);
+                        xxx::cout(dir.p + " was already added", "rssdisk", xxx::COLOR::RED_COL);
                         return false;
                     }
                     path_control.emplace(dir.p);
@@ -142,7 +142,7 @@ bool server::init_server_settings()
             }
             catch(std::exception& ex)
             {
-                basefunc_std::cout(std::string("cant_load_settings ") + std::string(ex.what()), "rssdisk", basefunc_std::COLOR::RED_COL);
+                xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "rssdisk", xxx::COLOR::RED_COL);
             }
         }
         else
@@ -192,7 +192,7 @@ bool server::remove_file_by_tms(std::string file_name, std::int64_t tms, std::in
 
     if (!is_locked)
     {
-        basefunc_std::cout("File " + qry + " is locked", "server::remove_file_by_tms", basefunc_std::COLOR::RED_COL);
+        xxx::cout("File " + qry + " is locked", "server::remove_file_by_tms", xxx::COLOR::RED_COL);
         return false;
     }
 
@@ -224,13 +224,13 @@ bool server::remove_file_by_tms(std::string file_name, std::int64_t tms, std::in
                         std::int64_t file_tms { 0 };
                         std::int64_t file_crc32 { 0 };
 
-                        basefunc_std::stoi(content.substr(0, 2), file_type);
+                        xxx::stoi(content.substr(0, 2), file_type);
                         bitbase::chars_to_numeric(content.substr(2, 8), file_tms);
                         bitbase::chars_to_numeric(content.substr(10, 8), file_crc32);
 
                         rssdisk::w_type _f_type = static_cast<rssdisk::w_type>(file_type);
 
-                        //basefunc_std::cout(qry + " has " + std::to_string(file_tms) + " " + std::to_string(file_crc32), "server::remove_file_by_tms", basefunc_std::COLOR::RED_COL);
+                        //xxx::cout(qry + " has " + std::to_string(file_tms) + " " + std::to_string(file_crc32), "server::remove_file_by_tms", xxx::COLOR::RED_COL);
 
                         if (_f_type == rssdisk::w_type::updatable ||
                             _f_type == rssdisk::w_type::updatable_without_compress ||
@@ -238,14 +238,14 @@ bool server::remove_file_by_tms(std::string file_name, std::int64_t tms, std::in
                         {
                             if (file_tms < tms || (file_tms == tms && file_crc32 < crc32)) //remove file
                             {
-                                //basefunc_std::cout(dir->p + qry, "remove_file_by_oplog");
+                                //xxx::cout(dir->p + qry, "remove_file_by_oplog");
                                 need_remove = true;
                             }
                         }
                         else if (_f_type == rssdisk::w_type::insert_only ||
                                  _f_type == rssdisk::w_type::insert_only_without_compress) //replace insertable file with updatable
                         {
-                            //basefunc_std::cout(dir->p + qry, "remove_file_by_oplog_insertable");
+                            //xxx::cout(dir->p + qry, "remove_file_by_oplog_insertable");
                             need_remove = true;
                         }
                         else if (_f_type == rssdisk::w_type::ajdb)
@@ -254,7 +254,7 @@ bool server::remove_file_by_tms(std::string file_name, std::int64_t tms, std::in
                         }
                         else
                         {
-                            //basefunc_std::cout(dir->p + qry, "remove_file_by_oplog_huj_kakoj_to");
+                            //xxx::cout(dir->p + qry, "remove_file_by_oplog_huj_kakoj_to");
                             need_remove = true;
                         }
                     }
@@ -287,12 +287,12 @@ bool server::remove_file_by_tms(std::string file_name, std::int64_t tms, std::in
             }
             else
             {
-                //basefunc_std::cout("File " + qry + " wasn't", "server::remove_file_by_tms", basefunc_std::COLOR::RED_COL);
+                //xxx::cout("File " + qry + " wasn't", "server::remove_file_by_tms", xxx::COLOR::RED_COL);
             }
         }
         else
         {
-            //basefunc_std::cout("File " + qry + " not found", "server::remove_file_by_tms", basefunc_std::COLOR::RED_COL);
+            //xxx::cout("File " + qry + " not found", "server::remove_file_by_tms", xxx::COLOR::RED_COL);
         }
     }
 
@@ -317,7 +317,7 @@ Json::Value server::read_file_info(string file_name, string &content)
     }
 
     std::string name_for_segment { file_name };
-    basefunc_std::replaceAll(name_for_segment, storage::JDatabaseManager::get_j_extension_name(), "");
+    xxx::replaceAll(name_for_segment, storage::JDatabaseManager::get_j_extension_name(), "");
 
     Json::Value res;
     std::string qry = std::to_string(get_segment_folder(name_for_segment)) + "/" + file_name;
@@ -386,7 +386,7 @@ Json::Value server::read_file_info(string file_name, string &content)
                                 //search ttl
                                 std::int32_t version_int { static_cast<int>(rssdisk::w_type::none) };
                                 std::string version = content.substr(0, 2);
-                                basefunc_std::stoi(version, version_int);
+                                xxx::stoi(version, version_int);
 
                                 rssdisk::w_type _w_type = static_cast<rssdisk::w_type>(version_int);
 
@@ -596,7 +596,7 @@ Json::Value server::accept_file(std::string&& content, bool need_check_auth, boo
                             if (flags.size() == 2)
                             {
                                 int flags_int { 0 };
-                                basefunc_std::stoi(flags, flags_int);
+                                xxx::stoi(flags, flags_int);
                                 rssdisk::w_type _w_type = static_cast<rssdisk::w_type>(flags_int);
 
                                 if (_w_type == rssdisk::w_type::updatable ||
@@ -681,7 +681,7 @@ Json::Value server::accept_file(std::string&& content, bool need_check_auth, boo
                                 else
                                 {
                                     std::int32_t ttl { 0 };
-                                    basefunc_std::stoi(ttl_days, ttl);
+                                    xxx::stoi(ttl_days, ttl);
 
                                     std::int32_t bytes_written { 0 };
 
@@ -698,7 +698,7 @@ Json::Value server::accept_file(std::string&& content, bool need_check_auth, boo
                                     {
                                         std::string type = flags.substr(0, 2);
                                         std::int32_t type_int { 0 };
-                                        basefunc_std::stoi(type, type_int);
+                                        xxx::stoi(type, type_int);
 
                                         _w_type = static_cast<rssdisk::w_type>(type_int);
 
@@ -870,7 +870,7 @@ Json::Value server::accept_file(std::string&& content, bool need_check_auth, boo
                                             {
                                                 date_time dt_ttl = date_time::current_date_time().add_days(ttl);
                                                 std::string path_ttl = server_sett.ttl_conf.p + dt_ttl.get_date() + "/ttl";
-                                                basefunc_std::create_folder_recursive(path_ttl, 0, false);
+                                                xxx::create_folder_recursive(path_ttl, 0, false);
 
                                                 bool ttl_success = disk::helper::append_to_file(path_ttl, d.p + file_name + "\n");
 
@@ -931,7 +931,7 @@ void server::run_ttl_remover()
 
     auto remove_date = [this, &server_sett](const std::string& _dt)
     {
-        basefunc_std::cout("Removing ttl date " + _dt, "run_ttl_remover");
+        xxx::cout("Removing ttl date " + _dt, "run_ttl_remover");
 
         std::map<std::string, rssdisk::server::server_conf::directory*> path_index;
         for (auto& it : server_sett.dirs)
@@ -954,13 +954,13 @@ void server::run_ttl_remover()
                     std::unordered_set<std::string> removed;
                     while (std::getline(ss, item, '\n'))
                     {
-                        basefunc_std::trim(item);
+                        xxx::trim(item);
 
                         if (removed.count(item) == 0 && !item.empty())
                         {
                             std::string lock_file_name;
 
-                            std::vector<std::string> exp = basefunc_std::split(item, '/');
+                            std::vector<std::string> exp = xxx::split(item, '/');
                             std::string path;
                             for (int i = 0; i < exp.size() - 2; ++i)
                             {

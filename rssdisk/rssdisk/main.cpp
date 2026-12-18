@@ -22,7 +22,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 */
 
 #include <iostream>
-#include "../../libs/basefunc_std.h"
+#include "../../libs/xxx.h"
 #include "../../libs/timer.h"
 #include "../../libs/json/json/json.h"
 #include "../../libs/crc32.h"
@@ -41,11 +41,11 @@ int main(int argc, char *argv[])
 
     if(argc >= 2) //Kill if command is stop
     {
-        if (strcmp(argv[1], "stop") == 0) basefunc_std::killbrothers(1);
+        if (strcmp(argv[1], "stop") == 0) xxx::killbrothers(1);
     }
-    basefunc_std::killbrothers(0);
+    xxx::killbrothers(0);
 
-    basefunc_std::set_path_log("/var/log/rssdisk/");
+    xxx::set_path_log("/var/log/rssdisk/");
 
     std::atomic_bool done_atomic { ATOMIC_VAR_INIT(true) };
 
@@ -57,9 +57,9 @@ int main(int argc, char *argv[])
         else if (!strcmp(argv[i - 1], "--self_name")) self_name = argv[i];
         else if (!strcmp(argv[i], "--help") || !strcmp(argv[i], "-h"))
         {
-            basefunc_std::cout("stop - to stop another exec running", "usage");
-            basefunc_std::cout("--conf_path - set the path for search config file called rssdisk.json. Default is " + conf_path, "usage");
-            basefunc_std::cout("--self_name - set the name of searching json settings in file sett. Default is value of ip in main section of file $CONF_PATH/self.conf", "usage");
+            xxx::cout("stop - to stop another exec running", "usage");
+            xxx::cout("--conf_path - set the path for search config file called rssdisk.json. Default is " + conf_path, "usage");
+            xxx::cout("--self_name - set the name of searching json settings in file sett. Default is value of ip in main section of file $CONF_PATH/self.conf", "usage");
             exit(0);
         }
     }
@@ -83,7 +83,7 @@ int main(int argc, char *argv[])
     bool ok_hstf = HSTF.init(conf_path, &rd);
     if (!ok_hstf)
     {
-        basefunc_std::cout("Can't init hstf", "error", basefunc_std::COLOR::RED_COL);
+        xxx::cout("Can't init hstf", "error", xxx::COLOR::RED_COL);
         exit(0);
     }
 
@@ -132,13 +132,13 @@ int main(int argc, char *argv[])
     sigaddset(&wait_mask, SIGTERM);
     pthread_sigmask(SIG_BLOCK, &wait_mask, 0);
 
-    basefunc_std::cout("start", "success");
+    xxx::cout("start", "success");
     sigwait(&wait_mask, &sig);
 
-    basefunc_std::set_timer_to_kill(180);
+    xxx::set_timer_to_kill(180);
 
     done_atomic.store(false, std::memory_order_release);
-    basefunc_std::cout("stop", "exit");
+    xxx::cout("stop", "exit");
 
     HSTF.stop();
 
@@ -152,9 +152,9 @@ int main(int argc, char *argv[])
         disk::helper::write(server_sett.tmp_conf.hdd_path + "_cdb_data", _cdb_data);
     }
 
-    basefunc_std::cout("success", "exit");
+    xxx::cout("success", "exit");
 
-    basefunc_std::stop_log_thread();
+    xxx::stop_log_thread();
 
     delete tcp_cl;
 

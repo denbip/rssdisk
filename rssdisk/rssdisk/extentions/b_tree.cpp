@@ -74,13 +74,13 @@ bool b_tree::try_make_date_index(const Json::Value& val, std::int64_t& i)
 
     if (!val_str.empty())
     {
-        basefunc_std::removeAll(val_str, '"');
+        xxx::removeAll(val_str, '"');
 
         std::string cutted;
         if (val_str.size() > 19) cutted = val_str.substr(0, 19);
         else cutted = val_str;
 
-        basefunc_std::replaceAll(cutted, "T", " ");
+        xxx::replaceAll(cutted, "T", " ");
 
         date_time dt;
         bool ok { false };

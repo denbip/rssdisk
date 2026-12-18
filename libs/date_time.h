@@ -5,7 +5,7 @@
 #include <string>
 #include <cmath>
 #include <ctime>
-#include "basefunc_std.h"
+#include "xxx.h"
 
 class date_time
 {
@@ -288,7 +288,7 @@ public:
         if (sp.total_secs > 0) sp.total_days = (int)floor((double)sp.total_secs / (double)86400);
         else sp.total_days = (int)ceil((double)sp.total_secs / (double)86400);
 
-        //basefunc_std::cout("From " + get_date_time() + " to " + other.get_date_time() + " secs " + std::to_string(sp.total_secs));
+        //xxx::cout("From " + get_date_time() + " to " + other.get_date_time() + " secs " + std::to_string(sp.total_secs));
 
         return sp;
     }
@@ -540,7 +540,7 @@ public:
             }
         }
 
-        //basefunc_std::cout(dt_ + " " + scan_format + " " + std::to_string(queue));
+        //xxx::cout(dt_ + " " + scan_format + " " + std::to_string(queue));
 
         int r = -1;
 
@@ -569,7 +569,7 @@ public:
         }
         else
         {
-            //basefunc_std::log("input " + dt_ + " scan_format " + scan_format + " queue " + std::to_string(queue), "class_date_time");
+            //xxx::log("input " + dt_ + " scan_format " + scan_format + " queue " + std::to_string(queue), "class_date_time");
             return false;
         }
     }
@@ -768,13 +768,13 @@ public:
             }
             else
             {
-                basefunc_std::log("get_day_of_week failed from " + get_date(), "date_time", true, basefunc_std::COLOR::RED_COL);
+                xxx::log("get_day_of_week failed from " + get_date(), "date_time", true, xxx::COLOR::RED_COL);
                 return false;
             }
         }
         catch(std::exception& ex)
         {
-            basefunc_std::log("get_day_of_week failed from " + get_date() + " exception: " + std::string(ex.what()), "date_time", true, basefunc_std::COLOR::RED_COL);
+            xxx::log("get_day_of_week failed from " + get_date() + " exception: " + std::string(ex.what()), "date_time", true, xxx::COLOR::RED_COL);
             return false;
         }
     }

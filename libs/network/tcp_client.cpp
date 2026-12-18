@@ -5,7 +5,7 @@ tcp_client::tcp_client(const std::string ip_, std::int32_t port_, int32_t timeou
     ip(ip_), port(port_), timeout_sec(timeout_sec_), det_string(det_string_), auth_string(auth_string_), echo_string(echo_string_),
     is_aes(is_aes_), network_group(network_group_), _can_use_in_any_rp(__can_use_in_any_rp), sock_sts(socket_status::not_connected)
 {
-    uip = network_std::inet_aton(ip);
+    uip = xcore::net::inet_aton(ip);
 }
 
 tcp_client::~tcp_client()
@@ -16,7 +16,7 @@ tcp_client::~tcp_client()
 bool tcp_client::connect()
 {
 #ifdef tcp_client_log_on_connect
-    basefunc_std::log("Conneting to " + ip, "tcp_client");
+    xxx::log("Conneting to " + ip, "tcp_client");
 #endif
 
     set_socket_state(socket_status::not_connected);
@@ -36,7 +36,7 @@ bool tcp_client::connect()
 
     if (fd < 0)
     {
-        basefunc_std::cout("Error creating socket: " + ip, "tcp_client::connect");
+        xxx::cout("Error creating socket: " + ip, "tcp_client::connect");
         return false;
     }
 
@@ -44,7 +44,7 @@ bool tcp_client::connect()
     if (setsockopt(fd, SOL_TCP, TCP_NODELAY, (void *)&nodelay, sizeof(nodelay)) < 0)
     {
         close(fd);
-        basefunc_std::cout("Set Soct opt nodelay failed", "tcp_client::connect");
+        xxx::cout("Set Soct opt nodelay failed", "tcp_client::connect");
         return false;
     }*/
 
@@ -55,13 +55,13 @@ bool tcp_client::connect()
     if (setsockopt(fd, SOL_SOCKET, SO_RCVTIMEO, (char *) &timeout, sizeof(timeout)) < 0)
     {
         close(fd);
-        basefunc_std::cout("Set Soct opt failed", "tcp_client::connect");
+        xxx::cout("Set Soct opt failed", "tcp_client::connect");
         return false;
     }
     if (setsockopt(fd, SOL_SOCKET, SO_SNDTIMEO, (char *) &timeout, sizeof(timeout)) < 0)
     {
         close(fd);
-        basefunc_std::cout("Set Soct opt failed", "tcp_client::connect");
+        xxx::cout("Set Soct opt failed", "tcp_client::connect");
         return false;
     }
 
@@ -70,7 +70,7 @@ bool tcp_client::connect()
         close(fd);
 
 #ifndef disable_cout_for_debug
-        basefunc_std::cout("Could not connect to Server URL: " + ip + ":" + std::to_string(port) + " error " + std::to_string(errno) + " " + strerror(errno), "tcp_client::connect", basefunc_std::COLOR::RED_COL);
+        xxx::cout("Could not connect to Server URL: " + ip + ":" + std::to_string(port) + " error " + std::to_string(errno) + " " + strerror(errno), "tcp_client::connect", xxx::COLOR::RED_COL);
 #endif
         return false;
     }
@@ -78,7 +78,7 @@ bool tcp_client::connect()
     int val = fcntl(fd, F_GETFL, 0);
     if (fcntl(fd, F_SETFL, val | O_NONBLOCK) < 0)
     {
-        basefunc_std::cout("Error set non_blocking socket: " + ip, "tcp_client::connect");
+        xxx::cout("Error set non_blocking socket: " + ip, "tcp_client::connect");
         return false;
     }
 
@@ -88,9 +88,9 @@ bool tcp_client::connect()
 
         std::string a_;
         const static std::vector<std::string> gs { "2", "3", "5", "7" };
-        for (int i = 0; i < 100; ++i) a_ += std::to_string(basefunc_std::rand(1000000000, std::numeric_limits<int>::max()));
+        for (int i = 0; i < 100; ++i) a_ += std::to_string(xxx::rand(1000000000, std::numeric_limits<int>::max()));
 
-        std::string g_ { gs[basefunc_std::rand(0, 3)] };
+        std::string g_ { gs[xxx::rand(0, 3)] };
 
         DH_BIG::DH g(g_.c_str(), 10);
         DH_BIG::DH p(p_.c_str(), 10);
@@ -102,7 +102,7 @@ bool tcp_client::connect()
         std::string sz_p = bitbase::numeric_to_chars(p_.size(), 4);
 
         sz_p += g_ + p_ + A_str;
-        sz_p = basefunc_std::compress_number(sz_p);
+        sz_p = xxx::compress_number(sz_p);
         sz_p = commpression_zlib::compress_string(sz_p);
 
         if (send(sz_p, false, false) != status::ok) return false;
@@ -112,7 +112,7 @@ bool tcp_client::connect()
 
         set_socket_state(socket_status::waiting_for_encryption_established);
 
-        //basefunc_std::cout("aes encryption started to creating", "tcp_client::connect");
+        //xxx::cout("aes encryption started to creating", "tcp_client::connect");
     }
     else
     {
@@ -143,16 +143,16 @@ void tcp_client::set_event_listener()
 {
     if (is_event_listener)
     {
-        status s = send("1300000" + std::to_string(read_past_data_sec) + "," + basefunc_std::get_string_from_set(event_listen_types), false, false);
+        status s = send("1300000" + std::to_string(read_past_data_sec) + "," + xxx::get_string_from_set(event_listen_types), false, false);
         if (s != status::ok)
         {
-            basefunc_std::cout("send signal to listen events has been failed", "tcp_client::connect", basefunc_std::COLOR::RED_COL);
+            xxx::cout("send signal to listen events has been failed", "tcp_client::connect", xxx::COLOR::RED_COL);
             stop();
             start();
         }
         else
         {
-            //basefunc_std::cout("send signal to listen events", "tcp_client::connect");
+            //xxx::cout("send signal to listen events", "tcp_client::connect");
         }
     }
 }
@@ -210,7 +210,7 @@ void tcp_client::read()
                 is_echo_enabled = 100;
                 if (time(0) - echo_guard.load(std::memory_order_acquire) > 60)
                 {
-                    basefunc_std::cout("Echo guard detected unalived connection, closing connection. " + ip + ":" + std::to_string(port) + ", close fd: " + std::to_string(fd), "tcp_client::read", basefunc_std::COLOR::RED_COL);
+                    xxx::cout("Echo guard detected unalived connection, closing connection. " + ip + ":" + std::to_string(port) + ", close fd: " + std::to_string(fd), "tcp_client::read", xxx::COLOR::RED_COL);
                     echo_guard.store(time(0), std::memory_order_release);
                     close(fd);
                 }
@@ -248,14 +248,14 @@ void tcp_client::read()
             int retval = getsockopt(fd, SOL_SOCKET, SO_ERROR, &error, &len);
             if (retval != 0)
             {
-                //basefunc_std::cout(std::string("getsockopt error getting ") + strerror(retval), "tcp_client::read", basefunc_std::COLOR::RED_COL);
+                //xxx::cout(std::string("getsockopt error getting ") + strerror(retval), "tcp_client::read", xxx::COLOR::RED_COL);
                 if (!connect()) read_thread_killer.wait_for(std::chrono::seconds(1));
                 continue;
             }
 
             if (error != 0)
             {
-                basefunc_std::cout(std::string("Socket error ") + strerror(error), "tcp_client::read", basefunc_std::COLOR::RED_COL);
+                xxx::cout(std::string("Socket error ") + strerror(error), "tcp_client::read", xxx::COLOR::RED_COL);
                 if (!connect()) read_thread_killer.wait_for(std::chrono::seconds(1));
                 continue;
             }
@@ -355,7 +355,7 @@ void tcp_client::read_bytes(ssize_t n, char *buffer)
                         {
                             if (cl.get_aes_key_iv().first.empty())
                             {
-                                std::string B_ = basefunc_std::uncompress_number(str);
+                                std::string B_ = xxx::uncompress_number(str);
 
                                 DH_BIG::DH p(cl.p.c_str(), 10);
                                 DH_BIG::DH a(cl.a.c_str(), 10);
@@ -379,9 +379,9 @@ void tcp_client::read_bytes(ssize_t n, char *buffer)
                                     if (is_gost_enc)
                                     {
                                         cl.is_gost_enc = true;
-                                        //basefunc_std::cout("Encryption is established", "tcp_client::gost");
+                                        //xxx::cout("Encryption is established", "tcp_client::gost");
                                     }
-                                    //basefunc_std::cout("Encryption is established", "tcp_client::aes");
+                                    //xxx::cout("Encryption is established", "tcp_client::aes");
                                     if (!auth_string.empty())
                                     {
                                         status s = send(auth_string, false, false);
@@ -473,7 +473,7 @@ void tcp_client::read_bytes(ssize_t n, char *buffer)
             {
                 if (cl.get_aes_key_iv().first.empty())
                 {
-                    std::string B_ = basefunc_std::uncompress_number(str);
+                    std::string B_ = xxx::uncompress_number(str);
 
                     DH_BIG::DH p(cl.p.c_str(), 10);
                     DH_BIG::DH a(cl.a.c_str(), 10);
@@ -497,9 +497,9 @@ void tcp_client::read_bytes(ssize_t n, char *buffer)
                         if (is_gost_enc)
                         {
                             cl.is_gost_enc = true;
-                            //basefunc_std::cout("Encryption is established", "tcp_client::gost");
+                            //xxx::cout("Encryption is established", "tcp_client::gost");
                         }
-                        //basefunc_std::cout("Encryption is established", "tcp_client::aes");
+                        //xxx::cout("Encryption is established", "tcp_client::aes");
                         if (!auth_string.empty())
                         {
                             status s = send(auth_string, false, false);
@@ -669,7 +669,7 @@ void tcp_client::read_bytes(ssize_t n, char *buffer)
                     {
                         if (cl.get_aes_key_iv().first.empty())
                         {
-                            std::string B_ = basefunc_std::uncompress_number(str);
+                            std::string B_ = xxx::uncompress_number(str);
 
                             DH_BIG::DH p(cl.p.c_str(), 10);
                             DH_BIG::DH a(cl.a.c_str(), 10);
@@ -693,9 +693,9 @@ void tcp_client::read_bytes(ssize_t n, char *buffer)
                                 if (is_gost_enc)
                                 {
                                     cl.is_gost_enc = true;
-                                    //basefunc_std::cout("Encryption is established", "tcp_client::gost");
+                                    //xxx::cout("Encryption is established", "tcp_client::gost");
                                 }
-                                //basefunc_std::cout("Encryption is established", "tcp_client::aes");
+                                //xxx::cout("Encryption is established", "tcp_client::aes");
                                 if (!auth_string.empty())
                                 {
                                     status s = send(auth_string, false, false);

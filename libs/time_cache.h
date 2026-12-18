@@ -6,7 +6,7 @@
 #include <iostream>
 #include <vector>
 #include <functional>
-#include "basefunc_std.h"
+#include "xxx.h"
 
 template<class T_id, class T>
 class time_cache
@@ -253,7 +253,7 @@ public:
             map.erase(*it);
         }
 
-        if (!for_remove.empty()) basefunc_std::clear_map<T_id, time_cache_item>(map);
+        if (!for_remove.empty()) xxx::clear_map<T_id, time_cache_item>(map);
 
         pthread_mutex_unlock(&mutex);
     }
