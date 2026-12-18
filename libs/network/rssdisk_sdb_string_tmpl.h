@@ -289,7 +289,7 @@ namespace sdb
                     rssdisk::client::write_info resp = g->write_file(rssdisk::w_type::sdb, db_name, rssdisk::client::prepare_sdb(str.get(), settings), w_opt);
                     if (resp.writed_count != w_opt.only_ips.size())
                     {
-                        xxx::cout("Writed_count " + std::to_string(resp.writed_count) + " resp.writed_ips " + xxx::get_string_from_set(resp.writed_ips) + " str.get() " + std::to_string(str.get().size()), "sdb::string::process", xxx::COLOR::RED_COL);
+                        xxx::cout("Writed_count " + std::to_string(resp.writed_count) + " resp.writed_ips " + xxx::get_string_from_set(resp.writed_ips) + " str.get() " + std::to_string(str.get().size()), "sdb::string::process", xxx::color::RED_COL);
                     }
 
                     for (const auto& wit : resp.writed_ips)

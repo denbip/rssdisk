@@ -58,7 +58,7 @@ public:
                     }
                     else
                     {
-                        xxx::cout("Fail", "client_auth", xxx::COLOR::RED_COL);
+                        xxx::cout("Fail", "client_auth", xxx::color::RED_COL);
                     }
                 }
                 else

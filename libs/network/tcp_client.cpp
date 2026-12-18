@@ -70,7 +70,7 @@ bool tcp_client::connect()
         close(fd);
 
 #ifndef disable_cout_for_debug
-        xxx::cout("Could not connect to Server URL: " + ip + ":" + std::to_string(port) + " error " + std::to_string(errno) + " " + strerror(errno), "tcp_client::connect", xxx::COLOR::RED_COL);
+        xxx::cout("Could not connect to Server URL: " + ip + ":" + std::to_string(port) + " error " + std::to_string(errno) + " " + strerror(errno), "tcp_client::connect", xxx::color::RED_COL);
 #endif
         return false;
     }
@@ -146,7 +146,7 @@ void tcp_client::set_event_listener()
         status s = send("1300000" + std::to_string(read_past_data_sec) + "," + xxx::get_string_from_set(event_listen_types), false, false);
         if (s != status::ok)
         {
-            xxx::cout("send signal to listen events has been failed", "tcp_client::connect", xxx::COLOR::RED_COL);
+            xxx::cout("send signal to listen events has been failed", "tcp_client::connect", xxx::color::RED_COL);
             stop();
             start();
         }
@@ -210,7 +210,7 @@ void tcp_client::read()
                 is_echo_enabled = 100;
                 if (time(0) - echo_guard.load(std::memory_order_acquire) > 60)
                 {
-                    xxx::cout("Echo guard detected unalived connection, closing connection. " + ip + ":" + std::to_string(port) + ", close fd: " + std::to_string(fd), "tcp_client::read", xxx::COLOR::RED_COL);
+                    xxx::cout("Echo guard detected unalived connection, closing connection. " + ip + ":" + std::to_string(port) + ", close fd: " + std::to_string(fd), "tcp_client::read", xxx::color::RED_COL);
                     echo_guard.store(time(0), std::memory_order_release);
                     close(fd);
                 }
@@ -248,14 +248,14 @@ void tcp_client::read()
             int retval = getsockopt(fd, SOL_SOCKET, SO_ERROR, &error, &len);
             if (retval != 0)
             {
-                //xxx::cout(std::string("getsockopt error getting ") + strerror(retval), "tcp_client::read", xxx::COLOR::RED_COL);
+                //xxx::cout(std::string("getsockopt error getting ") + strerror(retval), "tcp_client::read", xxx::color::RED_COL);
                 if (!connect()) read_thread_killer.wait_for(std::chrono::seconds(1));
                 continue;
             }
 
             if (error != 0)
             {
-                xxx::cout(std::string("Socket error ") + strerror(error), "tcp_client::read", xxx::COLOR::RED_COL);
+                xxx::cout(std::string("Socket error ") + strerror(error), "tcp_client::read", xxx::color::RED_COL);
                 if (!connect()) read_thread_killer.wait_for(std::chrono::seconds(1));
                 continue;
             }

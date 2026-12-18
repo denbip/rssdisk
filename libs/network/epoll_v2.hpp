@@ -425,7 +425,7 @@ private:
         {
             if (epoll_ctl(epoll_fd, EPOLL_CTL_DEL, fd, nullptr) == -1)
             {
-                xxx::log("Error to epoll_ctl EPOLL_CTL_DEL, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::COLOR::RED_COL);
+                xxx::log("Error to epoll_ctl EPOLL_CTL_DEL, errno: " + std::to_string(errno) + " error_string: " + strerror(errno), "epoll_v2", true, xxx::color::RED_COL);
 
                 responce r;
                 r.status = todo::remove;

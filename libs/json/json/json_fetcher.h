@@ -26,7 +26,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::color::RED_COL);
                     return false;
                 }
 
@@ -45,7 +45,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::color::RED_COL);
                     return false;
                 }
 
@@ -64,7 +64,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::color::RED_COL);
                     return false;
                 }
 
@@ -83,7 +83,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::color::RED_COL);
                     return false;
                 }
 
@@ -104,7 +104,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::color::RED_COL);
                     return false;
                 }
 
@@ -133,7 +133,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::color::RED_COL);
                     return false;
                 }
 
@@ -152,7 +152,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::color::RED_COL);
                     return false;
                 }
 
@@ -171,7 +171,7 @@ namespace json
                 }
                 catch(std::exception& ex)
                 {
-                    xxx::cout(ex.what(), "json::fetcher", xxx::COLOR::RED_COL);
+                    xxx::cout(ex.what(), "json::fetcher", xxx::color::RED_COL);
                     return false;
                 }
 

@@ -887,7 +887,7 @@ JDatabaseManager::DatabaseContent JDatabaseManager::createDatabaseContent(const 
     else
     {
 #ifdef jdb_cout
-        xxx::cout(json_data.toString(), "is_not_array", xxx::COLOR::RED_COL);
+        xxx::cout(json_data.toString(), "is_not_array", xxx::color::RED_COL);
 #endif
         data.errorOccurred = true;
     }

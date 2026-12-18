@@ -62,7 +62,7 @@ public:
     /**
      * COUT
      */
-    enum class COLOR
+    enum class color
     {
         NONE,
         RED_COL,
@@ -104,8 +104,8 @@ public:
      */
     static void log_flush();
 
-    static void log(const std::string& text, std::string filename, bool flush_im = true, COLOR col = COLOR::NONE) noexcept;
-    static void log(const std::string& txt, std::string header, std::string fileName, bool flush_im = true, COLOR col = COLOR::NONE) noexcept;
+    static void log(const std::string& text, std::string filename, bool flush_im = true, color col = color::NONE) noexcept;
+    static void log(const std::string& txt, std::string header, std::string fileName, bool flush_im = true, color col = color::NONE) noexcept;
     static void replaceAll(std::string &s, const std::string &search, const std::string &replace) noexcept;
     static void replaceAll(std::string &s, const char &search, const char &replace) noexcept;
     static void removeAll(std::string &s, const char search) noexcept;
@@ -295,7 +295,7 @@ public:
      */
     static std::vector<std::string> split_regex(const std::string &s, const std::string& delim) noexcept;
 
-    static std::ostream& cout(const std::string& text, const std::string& header = "", COLOR col = COLOR::GREEN_COL, bool flush = true) noexcept;
+    static std::ostream& cout(const std::string& text, const std::string& header = "", color col = color::GREEN_COL, bool flush = true) noexcept;
 
     /**
      * СУЩЕСТВЕТ ЛИ ФАЙЛ

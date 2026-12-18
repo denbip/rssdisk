@@ -768,13 +768,13 @@ public:
             }
             else
             {
-                xxx::log("get_day_of_week failed from " + get_date(), "date_time", true, xxx::COLOR::RED_COL);
+                xxx::log("get_day_of_week failed from " + get_date(), "date_time", true, xxx::color::RED_COL);
                 return false;
             }
         }
         catch(std::exception& ex)
         {
-            xxx::log("get_day_of_week failed from " + get_date() + " exception: " + std::string(ex.what()), "date_time", true, xxx::COLOR::RED_COL);
+            xxx::log("get_day_of_week failed from " + get_date() + " exception: " + std::string(ex.what()), "date_time", true, xxx::color::RED_COL);
             return false;
         }
     }

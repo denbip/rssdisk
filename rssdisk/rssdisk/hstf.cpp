@@ -22,7 +22,7 @@ bool hstf::init(const std::string& cfg, const std::string& ip)
     }
     catch(std::exception& ex)
     {
-        xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "hstf::init", xxx::COLOR::RED_COL);
+        xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "hstf::init", xxx::color::RED_COL);
         return false;
     }
 
@@ -171,7 +171,7 @@ bool hstf_client::init(const std::string& cfg, const std::string& ip, rssdisk::s
     }
     catch(std::exception& ex)
     {
-        xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "hstf_client::init", xxx::COLOR::RED_COL);
+        xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "hstf_client::init", xxx::color::RED_COL);
         return false;
     }
 

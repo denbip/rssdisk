@@ -130,7 +130,7 @@ bool server::init_server_settings()
                     //control unique path
                     if (path_control.count(dir.p) != 0)
                     {
-                        xxx::cout(dir.p + " was already added", "rssdisk", xxx::COLOR::RED_COL);
+                        xxx::cout(dir.p + " was already added", "rssdisk", xxx::color::RED_COL);
                         return false;
                     }
                     path_control.emplace(dir.p);
@@ -142,7 +142,7 @@ bool server::init_server_settings()
             }
             catch(std::exception& ex)
             {
-                xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "rssdisk", xxx::COLOR::RED_COL);
+                xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "rssdisk", xxx::color::RED_COL);
             }
         }
         else
@@ -192,7 +192,7 @@ bool server::remove_file_by_tms(std::string file_name, std::int64_t tms, std::in
 
     if (!is_locked)
     {
-        xxx::cout("File " + qry + " is locked", "server::remove_file_by_tms", xxx::COLOR::RED_COL);
+        xxx::cout("File " + qry + " is locked", "server::remove_file_by_tms", xxx::color::RED_COL);
         return false;
     }
 
@@ -230,7 +230,7 @@ bool server::remove_file_by_tms(std::string file_name, std::int64_t tms, std::in
 
                         rssdisk::w_type _f_type = static_cast<rssdisk::w_type>(file_type);
 
-                        //xxx::cout(qry + " has " + std::to_string(file_tms) + " " + std::to_string(file_crc32), "server::remove_file_by_tms", xxx::COLOR::RED_COL);
+                        //xxx::cout(qry + " has " + std::to_string(file_tms) + " " + std::to_string(file_crc32), "server::remove_file_by_tms", xxx::color::RED_COL);
 
                         if (_f_type == rssdisk::w_type::updatable ||
                             _f_type == rssdisk::w_type::updatable_without_compress ||
@@ -287,12 +287,12 @@ bool server::remove_file_by_tms(std::string file_name, std::int64_t tms, std::in
             }
             else
             {
-                //xxx::cout("File " + qry + " wasn't", "server::remove_file_by_tms", xxx::COLOR::RED_COL);
+                //xxx::cout("File " + qry + " wasn't", "server::remove_file_by_tms", xxx::color::RED_COL);
             }
         }
         else
         {
-            //xxx::cout("File " + qry + " not found", "server::remove_file_by_tms", xxx::COLOR::RED_COL);
+            //xxx::cout("File " + qry + " not found", "server::remove_file_by_tms", xxx::color::RED_COL);
         }
     }
 

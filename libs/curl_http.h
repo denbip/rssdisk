@@ -377,7 +377,7 @@ public:
                 long http_code = get2(url_m, resp, 3);
                 if (http_code != -1)
                 {
-                    //xxx::log(url_m, "finded_continue", true, xxx::COLOR::GREEN_COL);
+                    //xxx::log(url_m, "finded_continue", true, xxx::color::GREEN_COL);
 
                     std::lock_guard<std::mutex> lock_(curl_http::LOCK_IP_ARRAYS);
                     IP_ARRAYS[key].time_checked = std::chrono::steady_clock::now();
@@ -399,7 +399,7 @@ public:
                     item.ip = exp[i];
                     item.time_checked = std::chrono::steady_clock::now();
 
-                    //xxx::log(url_m, "finded", true, xxx::COLOR::GREEN_COL);
+                    //xxx::log(url_m, "finded", true, xxx::color::GREEN_COL);
 
                     std::lock_guard<std::mutex> lock_(curl_http::LOCK_IP_ARRAYS);
                     IP_ARRAYS[key] = item;
@@ -408,11 +408,11 @@ public:
                 }
                 else
                 {
-                    xxx::log("Server not seems to worked: " + url_m, "WORKED_SERVER_ERROR", true, xxx::COLOR::RED_COL);
+                    xxx::log("Server not seems to worked: " + url_m, "WORKED_SERVER_ERROR", true, xxx::color::RED_COL);
                 }
             }
 
-            xxx::log("Cant find worked server: " + url, "WORKED_SERVER_ERROR", true, xxx::COLOR::RED_COL);
+            xxx::log("Cant find worked server: " + url, "WORKED_SERVER_ERROR", true, xxx::color::RED_COL);
 
             if (sz_exp > 0) //set first to worked
             {
@@ -441,7 +441,7 @@ public:
         std::thread t([=]
         {
 #ifdef DEBUG_QRY
-            xxx::cout(simpleGet(url, timeOut, timeUotUSec), "curl_http::simpleGetUsync", xxx::COLOR::YELLOW_COL);
+            xxx::cout(simpleGet(url, timeOut, timeUotUSec), "curl_http::simpleGetUsync", xxx::color::YELLOW_COL);
 #else
             simpleGet(url, timeOut, timeUotUSec);
 #endif
@@ -589,7 +589,7 @@ public:
                     else if (swithc_ == sw::reading_option) swithc_ = sw::reading_option_full;
                     else if (swithc_ == sw::reading_option_full)
                     {
-                        xxx::log("sw::reading_option_full " + url_string, "curl_http_parse_string", false, xxx::COLOR::RED_COL);
+                        xxx::log("sw::reading_option_full " + url_string, "curl_http_parse_string", false, xxx::color::RED_COL);
                         return it;
                     }
                     else if (swithc_ == sw::reading_value_to_qoute || swithc_ == sw::reading_value_to_space) readed += c;
@@ -604,7 +604,7 @@ public:
                         else if (readed.compare("d") == 0) swithc_read = sw_read::data;
                         else
                         {
-                            xxx::log("sw::reading_option " + url_string + " at " + std::to_string(i) + " readed: " + readed, "curl_http_parse_string", false, xxx::COLOR::RED_COL);
+                            xxx::log("sw::reading_option " + url_string + " at " + std::to_string(i) + " readed: " + readed, "curl_http_parse_string", false, xxx::color::RED_COL);
                             return it;
                         }
 
@@ -617,7 +617,7 @@ public:
                         else if (readed.compare("data") == 0) swithc_read = sw_read::data;
                         else
                         {
-                            xxx::log("sw::reading_option_full " + url_string, "curl_http_parse_string", false, xxx::COLOR::RED_COL);
+                            xxx::log("sw::reading_option_full " + url_string, "curl_http_parse_string", false, xxx::color::RED_COL);
                             return it;
                         }
 
@@ -677,7 +677,7 @@ public:
                         }
                         else
                         {
-                            xxx::log("sw::reading_value_to_qoute " + url_string, "curl_http_parse_string", false, xxx::COLOR::RED_COL);
+                            xxx::log("sw::reading_value_to_qoute " + url_string, "curl_http_parse_string", false, xxx::color::RED_COL);
                             return it;
                         }
                     }
@@ -825,7 +825,7 @@ public:
             /* Check for errors */
             if(res != CURLE_OK)
             {
-                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_get", xxx::COLOR::RED_COL);
+                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_get", xxx::color::RED_COL);
             }
 
             /* always cleanup */
@@ -1031,7 +1031,7 @@ public:
             /* Check for errors */
             if(res != CURLE_OK)
             {
-                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_get", xxx::COLOR::RED_COL);
+                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_get", xxx::color::RED_COL);
             }
             else
             {
@@ -1273,7 +1273,7 @@ public:
             /* Check for errors */
             if (res != CURLE_OK)
             {
-                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_post", xxx::COLOR::RED_COL);
+                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_post", xxx::color::RED_COL);
             }
             else
             {
@@ -1486,7 +1486,7 @@ public:
             /* Check for errors */
             if (res != CURLE_OK)
             {
-                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_post", xxx::COLOR::RED_COL);
+                xxx::cout(url + " curl_easy_perform() failed: " + curl_easy_strerror(res), "curl_easy_perform_failed_post", xxx::color::RED_COL);
             }
             else
             {
@@ -1533,7 +1533,7 @@ public:
             int res_init = thread_setup();
             if (res_init == 0)
             {
-                xxx::log("Error init multithreaded ssl", "curl_ssl", true, xxx::COLOR::RED_COL);
+                xxx::log("Error init multithreaded ssl", "curl_ssl", true, xxx::color::RED_COL);
             }
 #endif
 

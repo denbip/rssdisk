@@ -79,7 +79,7 @@ bool client::init_settings(const std::string& config_file, std::vector<std::int3
     }
     catch(std::exception& ex)
     {
-        xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "rssdisk::pool", xxx::COLOR::RED_COL);
+        xxx::cout(std::string("cant_load_settings ") + std::string(ex.what()), "rssdisk::pool", xxx::color::RED_COL);
         NotificationHandler::notify(std::string("cant_load_settings ") + std::string(ex.what()), "pool", "rssdisk", 1);
         return false;
     }
@@ -157,7 +157,7 @@ void client::wait_for_init_connections(const std::set<std::int32_t>& wait_networ
                     ips_str = xxx::get_string_from_set(ips);
                 }
 
-                xxx::cout(std::to_string(counts) + " (" + ips_str + ") were not connected at init", "rssdisk::pool::init", xxx::COLOR::RED_COL);
+                xxx::cout(std::to_string(counts) + " (" + ips_str + ") were not connected at init", "rssdisk::pool::init", xxx::color::RED_COL);
                 NotificationHandler::notify(std::to_string(counts) + " (" + ips_str + ") were not connected at init", "rssdisk::pool::init", "rssdisk", 1);
             }
         }
@@ -201,13 +201,13 @@ void client::fetch_edb_content(const std::string& data, std::size_t start_positi
             }
             else
             {
-                xxx::cout("Error data_size: " + std::to_string(data_size) + " while data.size = " + std::to_string(data.size()) + " " + data, "fetch_edb_content", xxx::COLOR::RED_COL);
+                xxx::cout("Error data_size: " + std::to_string(data_size) + " while data.size = " + std::to_string(data.size()) + " " + data, "fetch_edb_content", xxx::color::RED_COL);
                 break;
             }
         }
         else
         {
-            xxx::cout("Error data_size: " + std::to_string(data_size) + " while data.size = " + std::to_string(data.size()) + " " + data, "fetch_edb_content", xxx::COLOR::RED_COL);
+            xxx::cout("Error data_size: " + std::to_string(data_size) + " while data.size = " + std::to_string(data.size()) + " " + data, "fetch_edb_content", xxx::color::RED_COL);
             break;
         }
     }
@@ -372,7 +372,7 @@ client::write_info client::write_file(w_type write_type, const std::string& file
                                 else
                                 {
                                     std::shared_ptr<tcp_client> c = clients[ind];
-                                    xxx::log(c->get_ip() + " " + filename + " " + message_, "rssdisk_pool/write_error", true, xxx::COLOR::RED_COL);
+                                    xxx::log(c->get_ip() + " " + filename + " " + message_, "rssdisk_pool/write_error", true, xxx::color::RED_COL);
                                 }
 
                                 --count_awainting_responses;
@@ -381,7 +381,7 @@ client::write_info client::write_file(w_type write_type, const std::string& file
                         }
                         else
                         {
-                            xxx::log(message_, "rssdisk_pool/write_error_size", true, xxx::COLOR::RED_COL);
+                            xxx::log(message_, "rssdisk_pool/write_error_size", true, xxx::color::RED_COL);
                         }
                     });
 
@@ -1349,7 +1349,7 @@ client::read_responce client::read_file(const std::string& filename, std::string
             {
                 int sts { 0 };
                 xxx::stoi(message_.substr(2, 2), sts);
-                xxx::log("Status " + rssdisk::server_response::get(sts) + " ip " + xcore::net::inet_ntoa(ri.ip), "rssdisk_pool_client_read_file", true, xxx::COLOR::RED_COL);
+                xxx::log("Status " + rssdisk::server_response::get(sts) + " ip " + xcore::net::inet_ntoa(ri.ip), "rssdisk_pool_client_read_file", true, xxx::color::RED_COL);
             }
 
             --count_awainting_responses;
@@ -1363,7 +1363,7 @@ client::read_responce client::read_file(const std::string& filename, std::string
             {
                 if (sts == tcp_client::status::waiting_for_previous_responce)
                 {
-                    xxx::cout("Waiting for previous answer", "rssdisk_pool_client_read_file", xxx::COLOR::RED_COL);
+                    xxx::cout("Waiting for previous answer", "rssdisk_pool_client_read_file", xxx::color::RED_COL);
                     std::shared_ptr<tcp_client> c = clients[cl_index];
                     NotificationHandler::notify("rssdisk_pool_client_read_file " + c->get_ip(), "rssdisk", "rssdisk", 1);
                 }
@@ -1413,7 +1413,7 @@ client::read_responce client::read_file(const std::string& filename, std::string
 
     if (content.empty())
     {
-        xxx::log("Empty content returned " + filename, "rssdisk_pool_client_read_file", true, xxx::COLOR::RED_COL);
+        xxx::log("Empty content returned " + filename, "rssdisk_pool_client_read_file", true, xxx::color::RED_COL);
         ok_t_index = -1;
     }
 
@@ -1802,7 +1802,7 @@ client::read_res client::command(read_info_type r_type, std::vector<read_info>& 
                     {
                         if (sts == tcp_client::status::waiting_for_previous_responce)
                         {
-                            xxx::cout("Waiting for previous answer", "rssdisk_pool_client_command", xxx::COLOR::RED_COL);
+                            xxx::cout("Waiting for previous answer", "rssdisk_pool_client_command", xxx::color::RED_COL);
                             std::shared_ptr<tcp_client> c = clients[i];
                             NotificationHandler::notify("rssdisk_pool_client_command " + c->get_ip(), "rssdisk", "rssdisk", 1);
                         }

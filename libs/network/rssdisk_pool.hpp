@@ -357,7 +357,7 @@ namespace rssdisk
                 std::unique_lock<std::mutex> lock { mutexLock };
                 if (!freeCondition.wait_for(lock, std::chrono::seconds(5), [this](){ return inUse.empty(); }))
                 {
-                    xxx::cout("Timeout reached", "~rssdisk::pool", xxx::COLOR::RED_COL);
+                    xxx::cout("Timeout reached", "~rssdisk::pool", xxx::color::RED_COL);
                     return false;
                 }
 

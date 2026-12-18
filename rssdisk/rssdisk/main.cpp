@@ -83,7 +83,7 @@ int main(int argc, char *argv[])
     bool ok_hstf = HSTF.init(conf_path, &rd);
     if (!ok_hstf)
     {
-        xxx::cout("Can't init hstf", "error", xxx::COLOR::RED_COL);
+        xxx::cout("Can't init hstf", "error", xxx::color::RED_COL);
         exit(0);
     }
 

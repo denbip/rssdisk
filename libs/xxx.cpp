@@ -54,29 +54,29 @@ std::vector<std::string> xxx::split_regex(const std::string &s, const std::strin
     return elems;
 }
 
-std::ostream& xxx::cout(const std::string& text, const std::string& header, COLOR col, bool flush) noexcept
+std::ostream& xxx::cout(const std::string& text, const std::string& header, color col, bool flush) noexcept
 {
 #ifndef NO_BASEFUCN_STD_COUT
     if (header.compare("") != 0)
     {
         switch (col)
         {
-        case COLOR::GREEN_COL:
+        case color::GREEN_COL:
             std::cout << GREEN;
             break;
-        case COLOR::RED_COL:
+        case color::RED_COL:
             std::cout << RED;
             break;
-        case COLOR::YELLOW_COL:
+        case color::YELLOW_COL:
             std::cout << YELLOW;
             break;
-        case COLOR::CYAN_COL:
+        case color::CYAN_COL:
             std::cout << CYAN;
             break;
-        case COLOR::BLUE_COL:
+        case color::BLUE_COL:
             std::cout << BLUE;
             break;
-        case COLOR::MAGENTA_COL:
+        case color::MAGENTA_COL:
             std::cout << MAGENTA;
             break;
         default:
@@ -191,12 +191,12 @@ void xxx::check_system(bool exit_)
 {
     if (sizeof(int) != sizeof(std::int32_t))
     {
-        xxx::log("size of int " + std::to_string(sizeof(int)) + " required 4 bytes", "system", true, xxx::COLOR::RED_COL);
+        xxx::log("size of int " + std::to_string(sizeof(int)) + " required 4 bytes", "system", true, xxx::color::RED_COL);
         if (exit_) exit(0);
     }
     if (sizeof(long) != sizeof(std::int64_t))
     {
-        xxx::log("size of long " + std::to_string(sizeof(long)) + " required 8 bytes", "system", true, xxx::COLOR::RED_COL);
+        xxx::log("size of long " + std::to_string(sizeof(long)) + " required 8 bytes", "system", true, xxx::color::RED_COL);
         if (exit_) exit(0);
     }
 
@@ -205,7 +205,7 @@ void xxx::check_system(bool exit_)
     int r = getrlimit(RLIMIT_NOFILE, &lim);
     if (r == -1)
     {
-        xxx::log("NOFILE cant read errno: " + std::to_string(errno), "system", true, xxx::COLOR::RED_COL);
+        xxx::log("NOFILE cant read errno: " + std::to_string(errno), "system", true, xxx::color::RED_COL);
     }
     else
     {
@@ -213,7 +213,7 @@ void xxx::check_system(bool exit_)
         constexpr auto min = 40000U;
         if (lim.rlim_cur < min)
         {
-            xxx::log("NOFILE rlimit too low: " + std::to_string(lim.rlim_cur) + ", minimum: " + std::to_string(min), "system", true, xxx::COLOR::RED_COL);
+            xxx::log("NOFILE rlimit too low: " + std::to_string(lim.rlim_cur) + ", minimum: " + std::to_string(min), "system", true, xxx::color::RED_COL);
             if (exit_) exit(0);
         }
         #endif
@@ -228,12 +228,12 @@ void xxx::check_system(bool exit_)
         {
             xxx::cout("sysctl entry net.ipv4.tcp_syncookies is set to 0.\n"
                                "For better performance, set following parameter on sysctl is strongly recommended:\n"
-                               "net.ipv4.tcp_syncookies=1", "system", xxx::COLOR::RED_COL);
+                               "net.ipv4.tcp_syncookies=1", "system", xxx::color::RED_COL);
         }
     }
     catch (const std::system_error& e)
     {
-        xxx::cout("Unable to check if net.ipv4.tcp_syncookies is set {}", "system", xxx::COLOR::RED_COL);
+        xxx::cout("Unable to check if net.ipv4.tcp_syncookies is set {}", "system", xxx::color::RED_COL);
     }
 }
 
@@ -323,9 +323,9 @@ void xxx::log_flush()
 /**
  * LOG
  */
-void xxx::log(const std::string& txt, std::string fileName, bool flush_im, COLOR col) noexcept
+void xxx::log(const std::string& txt, std::string fileName, bool flush_im, color col) noexcept
 {
-    if (col != COLOR::NONE)
+    if (col != color::NONE)
     {
         xxx::cout(txt, fileName, col);
     }
@@ -413,10 +413,10 @@ void xxx::log(const std::string& txt, std::string fileName, bool flush_im, COLOR
 /**
  * LOG
  */
-void xxx::log(const std::string& txt, std::string header, std::string fileName, bool flush_im, COLOR col) noexcept
+void xxx::log(const std::string& txt, std::string header, std::string fileName, bool flush_im, color col) noexcept
 {
     xxx::cout(txt, header, col, flush_im);
-    xxx::log(txt, fileName, flush_im, COLOR::NONE);
+    xxx::log(txt, fileName, flush_im, color::NONE);
 }
 
 std::string xxx::generate_pass(int len, bool use_lower_case)
@@ -618,7 +618,7 @@ int xxx::read_settings(std::string fileName, std::string sect_name, std::string 
     if(cfg_file==NULL)
     {
         xxx::log("xxx::read_settings cant open file " + fileName, "xxx_read_settings");
-        xxx::cout("Cant open file " + fileName, "xxx::read_settings", xxx::COLOR::RED_COL);
+        xxx::cout("Cant open file " + fileName, "xxx::read_settings", xxx::color::RED_COL);
         if (exit_) exit(0);
         return -1;
     }
@@ -677,7 +677,7 @@ int xxx::read_settings(std::string fileName, std::string sect_name, std::string 
         if (cout_)
         {
             xxx::log("xxx::read_settings cant read " + parm_name + " in section " + sect_name + " in file " + fileName, "xxx_read_settings");
-            xxx::cout("Cant read " + parm_name + " in section " + sect_name + " in file " + fileName, "xxx::read_settings", xxx::COLOR::RED_COL);
+            xxx::cout("Cant read " + parm_name + " in section " + sect_name + " in file " + fileName, "xxx::read_settings", xxx::color::RED_COL);
         }
 
         if (exit_) exit(0);
